@@ -246,10 +246,15 @@ export type ProjectionSettlementCandidate = Pick<
   | "pendingBackgroundTasks"
   | "pendingGuestMessageCount"
 > &
-  Pick<OrchestrationV2AppThread, "lastSnoozeWakeAt"> & {
-    /** Latest user or MCP agent message; automatic server and provider wakes are excluded. */
-    readonly latestResumingMessageAt: DateTime.Utc | null;
-  };
+  Pick<OrchestrationV2AppThread, "lastSnoozeWakeAt"> &
+  // Forge's agent-run settling reads these; optional so callers that build candidates need not.
+  {
+    readonly createdBy?: OrchestrationV2ThreadShell["createdBy"] | undefined;
+    readonly lastVisitedAt?: OrchestrationV2AppThread["lastVisitedAt"] | undefined;
+  } & {
+  /** Latest user or MCP agent message; automatic server and provider wakes are excluded. */
+  readonly latestResumingMessageAt: DateTime.Utc | null;
+};
 
 const ProjectionCheckpointContext = Schema.Struct({
   runs: Schema.Array(

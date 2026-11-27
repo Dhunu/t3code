@@ -2650,3 +2650,61 @@ describe("isSnoozed", () => {
     ).toBeNull();
   });
 });
+
+describe("resolveAutoSettlementAt for Forge agent runs", () => {
+  const HOUR_MS = 60 * 60 * 1_000;
+  const base = {
+    pullRequest: null,
+    nowMs: NOW_MS,
+    autoSettleAfterDays: null,
+    autoSettleOnMerge: false,
+    agentRunsAfterHours: 12,
+  };
+
+  it("settles an agent run once it has been read since its last activity", () => {
+    const thread = shell({ latestUserMessageAt: at(-2 * HOUR_MS) });
+    const agentRun = { ...thread, createdBy: "agent" as const, lastVisitedAt: at(-1 * HOUR_MS) };
+    expect(ThreadSettlementService.resolveAutoSettlementAt({ ...base, thread: agentRun })).toEqual(
+      at(-2 * HOUR_MS),
+    );
+  });
+
+  it("keeps an unread agent run until the hours pass", () => {
+    const fresh = {
+      ...shell({ latestUserMessageAt: at(-2 * HOUR_MS) }),
+      createdBy: "agent" as const,
+    };
+    expect(ThreadSettlementService.resolveAutoSettlementAt({ ...base, thread: fresh })).toBeNull();
+    const stale = {
+      ...shell({ latestUserMessageAt: at(-13 * HOUR_MS) }),
+      createdBy: "agent" as const,
+    };
+    expect(ThreadSettlementService.resolveAutoSettlementAt({ ...base, thread: stale })).toEqual(
+      at(-13 * HOUR_MS),
+    );
+  });
+
+  it("leaves people's threads and a disabled setting alone", () => {
+    const read = { lastVisitedAt: at(-1 * HOUR_MS) };
+    const userThread = {
+      ...shell({ latestUserMessageAt: at(-13 * HOUR_MS) }),
+      ...read,
+      createdBy: "user" as const,
+    };
+    expect(
+      ThreadSettlementService.resolveAutoSettlementAt({ ...base, thread: userThread }),
+    ).toBeNull();
+    const agentRun = {
+      ...shell({ latestUserMessageAt: at(-13 * HOUR_MS) }),
+      ...read,
+      createdBy: "agent" as const,
+    };
+    expect(
+      ThreadSettlementService.resolveAutoSettlementAt({
+        ...base,
+        thread: agentRun,
+        agentRunsAfterHours: null,
+      }),
+    ).toBeNull();
+  });
+});

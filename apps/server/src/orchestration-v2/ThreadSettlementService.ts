@@ -53,7 +53,8 @@ export interface SettlementPullRequest {
   readonly mergedAt?: string | null;
 }
 
-const DAY_MS = 24 * 60 * 60 * 1_000;
+const HOUR_MS = 60 * 60 * 1_000;
+const DAY_MS = 24 * HOUR_MS;
 
 function toMillis(value: DateTime.Utc | null | undefined): number | null {
   return value == null ? null : DateTime.toEpochMillis(value);
@@ -237,6 +238,8 @@ export function resolveAutoSettlementAt(input: {
   readonly autoSettleAfterDays: number | null;
   readonly autoSettleOnMerge: boolean;
   readonly autoSettleKeepPullRequests?: boolean;
+  /** Forge: settle agent-launched runs once read, or after this many hours; null keeps them. */
+  readonly agentRunsAfterHours?: number | null;
 }): DateTime.Utc | null {
   const { thread } = input;
   let pullRequest = input.pullRequest;
@@ -271,6 +274,16 @@ export function resolveAutoSettlementAt(input: {
     thread.linkedPullRequest != null ||
     thread.branchPullRequest != null;
   if (input.autoSettleKeepPullRequests === true && hasPullRequest) return null;
+  const agentRunsAfterHours = input.agentRunsAfterHours ?? null;
+  if (thread.createdBy === "agent" && !hasPullRequest && agentRunsAfterHours !== null) {
+    const readAtMs = toMillis(thread.lastVisitedAt);
+    if (
+      (readAtMs !== null && readAtMs >= activityAtMs) ||
+      activityAtMs < input.nowMs - agentRunsAfterHours * HOUR_MS
+    ) {
+      return DateTime.makeUnsafe(activityAtMs);
+    }
+  }
   if (input.autoSettleAfterDays === null) return null;
   const snoozedUntilMs = toMillis(thread.snoozedUntil);
   const timerWakeAtMs =
@@ -291,7 +304,11 @@ export class ThreadSettlementServiceV2 extends Context.Service<
 >()("t3/orchestration-v2/ThreadSettlementService/ThreadSettlementServiceV2") {}
 
 function autoSettlementConfigured(settings: import("@t3tools/contracts").ServerSettings): boolean {
-  if (settings.sidebarAutoSettleOnMerge || settings.sidebarAutoSettleAfterDays !== null) {
+  if (
+    settings.sidebarAutoSettleOnMerge ||
+    settings.sidebarAutoSettleAfterDays !== null ||
+    settings.forgeAutoSettleAgentRunsAfterHours !== null
+  ) {
     return true;
   }
   return Object.values(settings.projectSettingsOverrides).some(
@@ -309,6 +326,7 @@ export function autoSettlementSettingsKey(
     settings.sidebarAutoSettleOnMerge,
     settings.sidebarAutoSettleAfterDays,
     settings.sidebarAutoSettleKeepPullRequests,
+    settings.forgeAutoSettleAgentRunsAfterHours,
     Object.entries(settings.projectSettingsOverrides)
       .filter(
         ([, entry]) =>
@@ -416,6 +434,7 @@ export const make = Effect.gen(function* () {
           autoSettleAfterDays: currentSettings.sidebarAutoSettleAfterDays,
           autoSettleOnMerge: currentSettings.sidebarAutoSettleOnMerge,
           autoSettleKeepPullRequests: currentSettings.sidebarAutoSettleKeepPullRequests,
+          agentRunsAfterHours: currentSettings.forgeAutoSettleAgentRunsAfterHours,
         });
         if (settledAt === null) return thread;
         // A terminal still running a program keeps its thread open; a later sweep settles it.
@@ -457,6 +476,7 @@ export const make = Effect.gen(function* () {
           autoSettleAfterDays: projectSettings.sidebarAutoSettleAfterDays,
           autoSettleOnMerge: projectSettings.sidebarAutoSettleOnMerge,
           autoSettleKeepPullRequests: projectSettings.sidebarAutoSettleKeepPullRequests,
+          agentRunsAfterHours: projectSettings.forgeAutoSettleAgentRunsAfterHours,
         });
         if (settledAt === null) return Effect.succeed(thread);
         if (
@@ -562,6 +582,7 @@ export const make = Effect.gen(function* () {
             autoSettleAfterDays: settings.sidebarAutoSettleAfterDays,
             autoSettleOnMerge: settings.sidebarAutoSettleOnMerge,
             autoSettleKeepPullRequests: settings.sidebarAutoSettleKeepPullRequests,
+            agentRunsAfterHours: settings.forgeAutoSettleAgentRunsAfterHours,
           }) !== null
         );
       });
