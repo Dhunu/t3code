@@ -80,6 +80,13 @@ function resolveSourceTreeIconPath(
 ): string | undefined {
   if (environment.isPackaged || ext === "icns") return undefined;
   const brand = environment.isDevelopment ? "dev" : "prod";
+  // Forge ships only its macOS icon; other platforms keep the upstream art for now.
+  if (ext !== "ico" && environment.platform === "darwin") {
+    const forgeIcon = environment.isDevelopment
+      ? "forge-dev-macos-1024.png"
+      : "forge-macos-1024.png";
+    return environment.path.join(environment.rootDir, "assets", "forge", forgeIcon);
+  }
   const fileNames = sourceTreeIconFileNames[brand];
   const fileName =
     ext === "ico"

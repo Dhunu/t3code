@@ -1,3 +1,7 @@
+> **Forge is an unofficial fork of [T3 Code](https://github.com/pingdotgg/t3code).** It is not affiliated with,
+> endorsed by, or maintained by T3 Tools, Inc. It installs as its own app (`dev.angelsaikia.forge`, data in
+> `~/.forge`) so it runs beside T3 Code. The rest of this README is upstream's.
+
 <p align="center">
   <a href="https://t3.codes">
     <img src="./assets/prod/t3-black-web-icon-192x192.png" width="80" height="80" alt="T3 Code logo" />

@@ -59,6 +59,16 @@ for (const name of [
   NodeFS.cpSync(source, NodePath.join(to, name), { recursive: true, force: true });
   copied.push(name);
 }
+// Forge's own themes (Paper and Ink) ship with the repo; publish them beside the imported ones.
+NodeFS.cpSync(
+  NodePath.join(import.meta.dirname, "..", "assets", "forge", "themes"),
+  NodePath.join(to, "themes"),
+  {
+    recursive: true,
+    force: true,
+  },
+);
+copied.push("Forge themes");
 const workflows = NodePath.join(t3, "workflows");
 if (NodeFS.existsSync(workflows) && NodeFS.readdirSync(workflows).length > 0) {
   NodeFS.cpSync(workflows, NodePath.join(forge, "workflows"), { recursive: true, force: false });
