@@ -69,6 +69,14 @@ NodeFS.cpSync(
   },
 );
 copied.push("Forge themes");
+// Provider runtimes T3 Code already downloaded (e.g. the Antigravity ACP runtime), so they work without reinstalling.
+for (const tool of ["antigravity-acp"]) {
+  const source = NodePath.join(t3, "tools", tool);
+  const target = NodePath.join(forge, "tools", tool);
+  if (!NodeFS.existsSync(source) || NodeFS.existsSync(target)) continue;
+  NodeFS.cpSync(source, target, { recursive: true });
+  copied.push(`tools/${tool}`);
+}
 const workflows = NodePath.join(t3, "workflows");
 if (NodeFS.existsSync(workflows) && NodeFS.readdirSync(workflows).length > 0) {
   NodeFS.cpSync(workflows, NodePath.join(forge, "workflows"), { recursive: true, force: false });
