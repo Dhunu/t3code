@@ -2552,6 +2552,8 @@
   "d07ed4990bbb5323": "Ação de thread indisponível",
   "82e555245a78f961": "Esta conexão não pode alterar uma ou mais das threads selecionadas.",
   "e54720cac68f2adb": "Todos os projetos",
+  "48cbd77fffac4713": "Work",
+  "acbf0b4710755dc1": "Pessoal",
   "ac47f86df1c31a4a": "Falha ao copiar o branch",
   "4e6305459e784fea": "Falha ao copiar o ID da thread",
   "5a79b7c910831c76": "O título da thread não pode ficar vazio",
@@ -2589,6 +2591,8 @@
   "1c8fc3c4a42949ab": "Projetos: {projects}",
   "165511761be2855c": "Pesquisar projetos",
   "a46a6467883575a4": "Pesquisar projetos...",
+  "3c72b101af53b539": "{count, plural, one {# project} other {# projects}}",
+  "f9127f677300b2b1": "Shift-click to save",
   "fdc0e086438a3045": "Configurações do projeto {project}",
   "4c1197b422538300": "Resultados da pesquisa de threads",
   "792fd010fcd31023": "Não foi possível pesquisar nas mensagens das threads",
@@ -7982,15 +7986,14 @@
   "e1fcc4b74faaae02": "Remover atalho…",
   "efa55bbb1d3aa45e": "Revisar alterações",
   "3e02b74615e20d82": "Configuração manual",
-  "5a0c5a246d9b3516": [
+  "1d440374b14cd9a6": [
     "Turn capture off in Forge to stop it. Remove the shortcut from ",
     {
       "i": 1,
       "k": "_gt_value_1",
       "v": "v"
     },
-    " ",
-    "to free up the keys."
+    " to free up the keys."
   ],
   "4bf700ad94c0c486": "Já adicionei o atalho",
   "bcdea6ebe1a65e63": "Conta do ChatGPT a conectar",
@@ -8899,6 +8902,7 @@
   "7f67d035b1db66f5": "Fila: editar última mensagem da fila",
   "4c7c2842b696ccd8": "Pull request: copiar link ou thread",
   "7b10615fe0a4953b": "Barra lateral: alternar",
+  "f00af49c0b747f59": "Sidebar: Switch Work/Personal space",
   "a2402b03426ef4d0": "Navegação: voltar",
   "1a4779b37526c814": "Navegação: avançar",
   "0533a41379803ede": "Terminal: alternar",
@@ -10096,7 +10100,6 @@
   "fe6fc15c3bb8022e": "Já existe um provedor de segredos com este nome.",
   "0c816bce39329beb": "Editar {label}",
   "02f531b974fc3dd5": "Adicionar um provedor 1Password",
-  "acbf0b4710755dc1": "Pessoal",
   "bc714daca44e1826": "Salvar alterações",
   "787b3fff435313e4": [
     "As variáveis de provedor em ",

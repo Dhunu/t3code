@@ -2552,6 +2552,8 @@
   "d07ed4990bbb5323": "Thread-Aktion nicht verfügbar",
   "82e555245a78f961": "Diese Verbindung kann einen oder mehrere der ausgewählten Threads nicht ändern.",
   "e54720cac68f2adb": "Alle Projekte",
+  "48cbd77fffac4713": "Work",
+  "acbf0b4710755dc1": "Persönlich",
   "ac47f86df1c31a4a": "Branch konnte nicht kopiert werden",
   "4e6305459e784fea": "Thread-ID konnte nicht kopiert werden",
   "5a79b7c910831c76": "Der Thread-Titel darf nicht leer sein",
@@ -2589,6 +2591,8 @@
   "1c8fc3c4a42949ab": "Projekte: {projects}",
   "165511761be2855c": "Projekte durchsuchen",
   "a46a6467883575a4": "Projekte durchsuchen...",
+  "3c72b101af53b539": "{count, plural, one {# project} other {# projects}}",
+  "f9127f677300b2b1": "Shift-click to save",
   "fdc0e086438a3045": "Projekteinstellungen für {project}",
   "4c1197b422538300": "Suchergebnisse für Threads",
   "792fd010fcd31023": "Thread-Nachrichten konnten nicht durchsucht werden",
@@ -7982,15 +7986,14 @@
   "e1fcc4b74faaae02": "Tastenkürzel entfernen…",
   "efa55bbb1d3aa45e": "Änderungen prüfen",
   "3e02b74615e20d82": "Manuelle Einrichtung",
-  "5a0c5a246d9b3516": [
+  "1d440374b14cd9a6": [
     "Turn capture off in Forge to stop it. Remove the shortcut from ",
     {
       "i": 1,
       "k": "_gt_value_1",
       "v": "v"
     },
-    " ",
-    "to free up the keys."
+    " to free up the keys."
   ],
   "4bf700ad94c0c486": "Ich habe das Tastenkürzel hinzugefügt",
   "bcdea6ebe1a65e63": "Zu verbindendes ChatGPT-Konto",
@@ -8900,6 +8903,7 @@
   "7f67d035b1db66f5": "Warteschlange: Letzte eingereihte Nachricht bearbeiten",
   "4c7c2842b696ccd8": "Pull Request: Link oder Thread kopieren",
   "7b10615fe0a4953b": "Seitenleiste: Umschalten",
+  "f00af49c0b747f59": "Sidebar: Switch Work/Personal space",
   "a2402b03426ef4d0": "Navigation: Zurück",
   "1a4779b37526c814": "Navigation: Vorwärts",
   "0533a41379803ede": "Terminal: Umschalten",
@@ -10098,7 +10102,6 @@
   "fe6fc15c3bb8022e": "Ein Geheimnisanbieter mit diesem Namen existiert bereits.",
   "0c816bce39329beb": "{label} bearbeiten",
   "02f531b974fc3dd5": "1Password-Anbieter hinzufügen",
-  "acbf0b4710755dc1": "Persönlich",
   "bc714daca44e1826": "Änderungen speichern",
   "787b3fff435313e4": [
     "Anbietervariablen auf ",

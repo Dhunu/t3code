@@ -21,6 +21,7 @@ import {
 import { getLocalStorageItem, removeLocalStorageItem } from "../hooks/useLocalStorage";
 import {
   isRichTextBoldShortcut,
+  isForgeSpaceToggleShortcut,
   isSidebarToggleShortcut,
   resolveShortcutCommand,
   shortcutLabelForCommand,
@@ -33,7 +34,9 @@ import { selectActiveRightPanel, useRightPanelStore } from "../rightPanelStore";
 import { selectThreadTerminalUiState, useTerminalUiStateStore } from "../terminalUiStateStore";
 import { cn, isMacPlatform } from "../lib/utils";
 import { primaryServerKeybindingsAtom } from "../state/server";
-import { useEnvironmentIdentificationMode } from "../hooks/useSettings";
+import { getClientSettings, useEnvironmentIdentificationMode } from "../hooks/useSettings";
+import { useUiStateStore } from "../uiStateStore";
+import { nextForgeSpace } from "./sidebar/forgeSpaces.logic";
 import {
   PanelAnimationSuppressionProvider,
   usePanelAnimationSettings,
@@ -349,17 +352,19 @@ function SidebarControl({ showSidebar }: { readonly showSidebar: boolean }) {
         // the toggle stays available everywhere else.
         return;
       }
-      if (
-        !isSidebarToggleShortcut(event, keybindings, {
-          context: {
-            terminalFocus: isTerminalFocused(),
-            previewFocus: isPreviewFocused(),
-            ...readRoutePanelsOpen(router),
-            usagePageOpen,
-          },
-        })
-      )
+      const shortcutContext = {
+        terminalFocus: isTerminalFocused(),
+        previewFocus: isPreviewFocused(),
+        ...readRoutePanelsOpen(router),
+        usagePageOpen,
+      };
+      if (isForgeSpaceToggleShortcut(event, keybindings, { context: shortcutContext })) {
+        event.preventDefault();
+        event.stopPropagation();
+        switchForgeSpace();
         return;
+      }
+      if (!isSidebarToggleShortcut(event, keybindings, { context: shortcutContext })) return;
 
       event.preventDefault();
       event.stopPropagation();
@@ -506,4 +511,11 @@ export function AppSidebarLayout({
       </SidebarProvider>
     </PanelAnimationSuppressionProvider>
   );
+}
+
+/** Forge: flips the sidebar's project scope between the saved Work and Personal spaces. */
+function switchForgeSpace() {
+  const store = useUiStateStore.getState();
+  const next = nextForgeSpace(store.sidebarProjectScopeKeys, getClientSettings().forgeSpaces);
+  if (next !== null) store.setSidebarProjectScopeKeys(next.keys);
 }

@@ -2552,6 +2552,8 @@
   "d07ed4990bbb5323": "Trådåtgärden är inte tillgänglig",
   "82e555245a78f961": "Den här anslutningen kan inte ändra en eller flera av de valda trådarna.",
   "e54720cac68f2adb": "Alla projekt",
+  "48cbd77fffac4713": "Work",
+  "acbf0b4710755dc1": "Personlig",
   "ac47f86df1c31a4a": "Det gick inte att kopiera grenen",
   "4e6305459e784fea": "Det gick inte att kopiera tråd-ID",
   "5a79b7c910831c76": "Trådens titel får inte vara tom",
@@ -2589,6 +2591,8 @@
   "1c8fc3c4a42949ab": "Projekt: {projects}",
   "165511761be2855c": "Sök projekt",
   "a46a6467883575a4": "Sök projekt...",
+  "3c72b101af53b539": "{count, plural, one {# project} other {# projects}}",
+  "f9127f677300b2b1": "Shift-click to save",
   "fdc0e086438a3045": "Projektinställningar för {project}",
   "4c1197b422538300": "Sökresultat för trådar",
   "792fd010fcd31023": "Kunde inte söka i trådmeddelanden",
@@ -7988,15 +7992,14 @@
   "e1fcc4b74faaae02": "Ta bort kortkommando…",
   "efa55bbb1d3aa45e": "Granska ändringar",
   "3e02b74615e20d82": "Manuell konfiguration",
-  "5a0c5a246d9b3516": [
+  "1d440374b14cd9a6": [
     "Turn capture off in Forge to stop it. Remove the shortcut from ",
     {
       "i": 1,
       "k": "_gt_value_1",
       "v": "v"
     },
-    " ",
-    "to free up the keys."
+    " to free up the keys."
   ],
   "4bf700ad94c0c486": "Jag har lagt till kortkommandot",
   "bcdea6ebe1a65e63": "ChatGPT-konto att ansluta",
@@ -8907,6 +8910,7 @@
   "7f67d035b1db66f5": "Kö: redigera senaste köade meddelandet",
   "4c7c2842b696ccd8": "Pull request: kopiera länk eller tråd",
   "7b10615fe0a4953b": "Sidofält: växla",
+  "f00af49c0b747f59": "Sidebar: Switch Work/Personal space",
   "a2402b03426ef4d0": "Navigering: bakåt",
   "1a4779b37526c814": "Navigering: framåt",
   "0533a41379803ede": "Terminal: växla",
@@ -10105,7 +10109,6 @@
   "fe6fc15c3bb8022e": "Det finns redan en hemlighetsleverantör med det här namnet.",
   "0c816bce39329beb": "Redigera {label}",
   "02f531b974fc3dd5": "Lägg till en 1Password-leverantör",
-  "acbf0b4710755dc1": "Personlig",
   "bc714daca44e1826": "Spara ändringar",
   "787b3fff435313e4": [
     "Leverantörsvariabler på ",

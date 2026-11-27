@@ -2556,6 +2556,8 @@
   "d07ed4990bbb5323": "无法执行会话操作",
   "82e555245a78f961": "此连接无法修改选中的部分会话。",
   "e54720cac68f2adb": "所有项目",
+  "48cbd77fffac4713": "Work",
+  "acbf0b4710755dc1": "个人",
   "ac47f86df1c31a4a": "复制分支名失败",
   "4e6305459e784fea": "复制会话 ID 失败",
   "5a79b7c910831c76": "会话标题不能为空",
@@ -2593,6 +2595,8 @@
   "1c8fc3c4a42949ab": "项目：{projects}",
   "165511761be2855c": "搜索项目",
   "a46a6467883575a4": "搜索项目…",
+  "3c72b101af53b539": "{count, plural, one {# project} other {# projects}}",
+  "f9127f677300b2b1": "Shift-click to save",
   "fdc0e086438a3045": "{project} 的项目设置",
   "4c1197b422538300": "会话搜索结果",
   "792fd010fcd31023": "无法搜索会话消息",
@@ -7998,15 +8002,14 @@
   "e1fcc4b74faaae02": "移除快捷键…",
   "efa55bbb1d3aa45e": "查看更改",
   "3e02b74615e20d82": "手动设置",
-  "5a0c5a246d9b3516": [
+  "1d440374b14cd9a6": [
     "Turn capture off in Forge to stop it. Remove the shortcut from ",
     {
       "i": 1,
       "k": "_gt_value_1",
       "v": "v"
     },
-    " ",
-    "to free up the keys."
+    " to free up the keys."
   ],
   "4bf700ad94c0c486": "我已添加快捷键",
   "bcdea6ebe1a65e63": "要连接的 ChatGPT 账户",
@@ -8916,6 +8919,7 @@
   "7f67d035b1db66f5": "队列：编辑最后一条排队消息",
   "4c7c2842b696ccd8": "PR：复制链接或会话",
   "7b10615fe0a4953b": "侧边栏：切换显示",
+  "f00af49c0b747f59": "Sidebar: Switch Work/Personal space",
   "a2402b03426ef4d0": "导航：后退",
   "1a4779b37526c814": "导航：前进",
   "0533a41379803ede": "终端：切换显示",
@@ -10113,7 +10117,6 @@
   "fe6fc15c3bb8022e": "已有同名凭据提供方。",
   "0c816bce39329beb": "编辑 {label}",
   "02f531b974fc3dd5": "添加 1Password 提供方",
-  "acbf0b4710755dc1": "个人",
   "bc714daca44e1826": "保存更改",
   "787b3fff435313e4": [
     {

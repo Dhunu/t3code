@@ -2552,6 +2552,8 @@
   "d07ed4990bbb5323": "Action sur le fil indisponible",
   "82e555245a78f961": "Cette connexion ne peut pas modifier un ou plusieurs des fils sélectionnés.",
   "e54720cac68f2adb": "Tous les projets",
+  "48cbd77fffac4713": "Work",
+  "acbf0b4710755dc1": "Personnel",
   "ac47f86df1c31a4a": "Échec de la copie de la branche",
   "4e6305459e784fea": "Échec de la copie de l’ID du fil",
   "5a79b7c910831c76": "Le titre du fil ne peut pas être vide",
@@ -2589,6 +2591,8 @@
   "1c8fc3c4a42949ab": "Projets : {projects}",
   "165511761be2855c": "Rechercher des projets",
   "a46a6467883575a4": "Rechercher des projets...",
+  "3c72b101af53b539": "{count, plural, one {# project} other {# projects}}",
+  "f9127f677300b2b1": "Shift-click to save",
   "fdc0e086438a3045": "Paramètres du projet {project}",
   "4c1197b422538300": "Résultats de la recherche de fils",
   "792fd010fcd31023": "Impossible de rechercher dans les messages des fils",
@@ -7983,15 +7987,14 @@
   "e1fcc4b74faaae02": "Supprimer le raccourci…",
   "efa55bbb1d3aa45e": "Vérifier les modifications",
   "3e02b74615e20d82": "Configuration manuelle",
-  "5a0c5a246d9b3516": [
+  "1d440374b14cd9a6": [
     "Turn capture off in Forge to stop it. Remove the shortcut from ",
     {
       "i": 1,
       "k": "_gt_value_1",
       "v": "v"
     },
-    " ",
-    "to free up the keys."
+    " to free up the keys."
   ],
   "4bf700ad94c0c486": "J’ai ajouté le raccourci",
   "bcdea6ebe1a65e63": "Compte ChatGPT à connecter",
@@ -8900,6 +8903,7 @@
   "7f67d035b1db66f5": "File d’attente : modifier le dernier message en attente",
   "4c7c2842b696ccd8": "Pull request : copier le lien ou le fil",
   "7b10615fe0a4953b": "Barre latérale : afficher/masquer",
+  "f00af49c0b747f59": "Sidebar: Switch Work/Personal space",
   "a2402b03426ef4d0": "Navigation : précédent",
   "1a4779b37526c814": "Navigation : suivant",
   "0533a41379803ede": "Terminal : afficher/masquer",
@@ -10096,7 +10100,6 @@
   "fe6fc15c3bb8022e": "Un fournisseur de secrets porte déjà ce nom.",
   "0c816bce39329beb": "Modifier {label}",
   "02f531b974fc3dd5": "Ajouter un fournisseur 1Password",
-  "acbf0b4710755dc1": "Personnel",
   "bc714daca44e1826": "Enregistrer les modifications",
   "787b3fff435313e4": [
     "Les variables de fournisseur sur ",

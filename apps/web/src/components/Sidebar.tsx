@@ -69,10 +69,12 @@ import {
 } from "@t3tools/client-runtime/state/threads";
 
 import {
+  BriefcaseIcon,
   CheckIcon,
   ChevronDownIcon,
   FolderIcon,
   FolderPlusIcon,
+  HouseIcon,
   PlusIcon,
   SettingsIcon,
 } from "lucide-react";
@@ -137,7 +139,12 @@ import { useSidebarProjectGroups } from "../hooks/useSidebarProjectGroups";
 import { isCommandPaletteOpen, openCommandPalette } from "../commandPaletteBus";
 import { registerSettleAndAdvance } from "../settleAndAdvance";
 import { resolveThreadActionProjectRef, startNewThreadFromContext } from "../lib/chatThreadActions";
-import { useClientSettings } from "../hooks/useSettings";
+import { updateClientSettings, useClientSettings } from "../hooks/useSettings";
+import {
+  FORGE_SPACE_ITEM_VALUES,
+  forgeSpaceOfItemValue,
+  forgeSpaceOfScope,
+} from "./sidebar/forgeSpaces.logic";
 import { useCopyToClipboard } from "../hooks/useCopyToClipboard";
 import { useLocalStorage } from "../hooks/useLocalStorage";
 import { useNowMinute } from "../hooks/useNowMinute";
@@ -869,6 +876,8 @@ function useSidebarLookups() {
   const projectScopeItems = [
     { value: ADD_PROJECT_SCOPE_ITEM_VALUE, label: gt("Add project") },
     { value: "all", label: gt("All projects") },
+    { value: FORGE_SPACE_ITEM_VALUES.work, label: gt("Work") },
+    { value: FORGE_SPACE_ITEM_VALUES.personal, label: gt("Personal") },
     ...pickableProjectGroups(projectGroups).map((project) => ({
       value: project.projectKey,
       label: project.displayName,
@@ -1027,6 +1036,7 @@ export default function Sidebar({ routeReveal }: { routeReveal: SidebarRouteReve
     },
   });
   const boringSidebarEnabled = useClientSettings((settings) => settings.boringSidebarEnabled);
+  const forgeSpaces = useClientSettings((settings) => settings.forgeSpaces);
   const folderRowsMultiline = useClientSettings((settings) => settings.boringSidebarMultilineRows);
   const newThreadContext = useHandleNewThread();
   // Row callbacks capture only the handler; the rest of the context changes with the route.
@@ -3154,6 +3164,20 @@ export default function Sidebar({ routeReveal }: { routeReveal: SidebarRouteReve
                       return;
                     }
                     if (!item) return;
+                    const space = forgeSpaceOfItemValue(item.value);
+                    if (space !== null) {
+                      const saveCurrent =
+                        (eventDetails.event instanceof MouseEvent && eventDetails.event.shiftKey) ||
+                        forgeSpaces[space].length === 0;
+                      if (!saveCurrent) {
+                        setProjectScopeKeys(forgeSpaces[space]);
+                      } else if (projectScopeKeys.length > 0) {
+                        void updateClientSettings({
+                          forgeSpaces: { ...forgeSpaces, [space]: projectScopeKeys },
+                        });
+                      }
+                      return;
+                    }
                     if (item.value === ADD_PROJECT_SCOPE_ITEM_VALUE) {
                       dispatchProjectScopeMenu({ type: "open-changed", open: false });
                       openAddProjectCommandPalette();
@@ -3276,6 +3300,38 @@ export default function Sidebar({ routeReveal }: { routeReveal: SidebarRouteReve
                               <span className="min-w-0 truncate text-sm">{item.label}</span>
                               {/* Keeps "Add project" as tall as the project rows. */}
                               <span className="ml-auto size-7 shrink-0 sm:size-6" />
+                            </ComboboxItem>
+                          );
+                        }
+                        const itemSpace = forgeSpaceOfItemValue(item.value);
+                        if (itemSpace !== null) {
+                          const SpaceIcon = itemSpace === "work" ? BriefcaseIcon : HouseIcon;
+                          const saved = forgeSpaces[itemSpace].length;
+                          return (
+                            <ComboboxItem
+                              key={item.value}
+                              hideIndicator
+                              value={item}
+                              aria-selected={
+                                forgeSpaceOfScope(projectScopeKeys, forgeSpaces) === itemSpace
+                              }
+                              data-selected={undefined}
+                            >
+                              <ProjectScopeRowIcon
+                                isSelected={
+                                  forgeSpaceOfScope(projectScopeKeys, forgeSpaces) === itemSpace
+                                }
+                              >
+                                <SpaceIcon className="size-4 shrink-0" />
+                              </ProjectScopeRowIcon>
+                              <span className="min-w-0 truncate text-sm">{item.label}</span>
+                              <span className="ml-auto shrink-0 text-muted-foreground text-xs">
+                                {saved > 0
+                                  ? gt("{count, plural, one {# project} other {# projects}}", {
+                                      count: saved,
+                                    })
+                                  : gt("Shift-click to save")}
+                              </span>
                             </ComboboxItem>
                           );
                         }
