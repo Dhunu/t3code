@@ -65,7 +65,8 @@
     "clean": "rm -rf node_modules apps/*/node_modules packages/*/node_modules apps/*/dist apps/*/dist-electron packages/*/dist .vite-plus apps/*/.vite-plus packages/*/.vite-plus",
     "sync:repos": "node scripts/sync-reference-repos.ts",
     "forge:import": "node scripts/forge-import.mjs",
-    "forge:rebrand-copy": "node scripts/forge-rebrand-copy.mjs"
+    "forge:rebrand-copy": "node scripts/forge-rebrand-copy.mjs",
+    "forge:install": "sh scripts/forge-install.sh"
   },
   "devDependencies": {
     "@coderabbitai/config": "1.2.0",
