@@ -87,6 +87,9 @@ export function AssistantTimelineRow({ row }: { row: Extract<TimelineRow, { kind
             copyStreaming={row.assistantCopyStreaming}
           />
         ) : null}
+        {row.showAssistantMeta && row.projectedItem && !row.message.streaming ? (
+          <AssistantRunStats projectedItem={row.projectedItem} />
+        ) : null}
       </div>
     </>
   );
