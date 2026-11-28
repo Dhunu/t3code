@@ -1,15 +1,17 @@
 import type { SVGProps } from "react";
 
-/** Forge's mark (threads merging into one stem); the name is kept so upstream call sites merge cleanly. */
+/** Forge's mark (lines of code, one being worked on); the name is kept so upstream call sites merge cleanly. */
 export function T3Wordmark(props: SVGProps<SVGSVGElement>) {
   return (
-    <svg {...props} viewBox="300 200 424 640" xmlns="http://www.w3.org/2000/svg">
-      <g fill="none" strokeLinecap="round" strokeWidth="84">
-        <path d="M512 790 V380" stroke="currentColor" />
-        <path d="M512 600 C512 500 372 470 372 370" stroke="currentColor" strokeOpacity=".38" />
-        <path d="M512 600 C512 500 652 470 652 370" stroke="currentColor" strokeOpacity=".38" />
+    <svg {...props} viewBox="262 270 500 492" xmlns="http://www.w3.org/2000/svg">
+      <g fill="currentColor">
+        <rect x="276" y="282" width="300" height="48" rx="24" opacity=".4" />
+        <rect x="352" y="366" width="250" height="48" rx="24" />
+        <rect x="352" y="450" width="396" height="48" rx="24" className="fill-forge-ember" />
+        <rect x="428" y="534" width="220" height="48" rx="24" opacity=".4" />
+        <rect x="352" y="618" width="282" height="48" rx="24" />
+        <rect x="276" y="702" width="150" height="48" rx="24" opacity=".4" />
       </g>
-      <circle cx="512" cy="300" r="88" fill="var(--color-primary)" />
     </svg>
   );
 }
