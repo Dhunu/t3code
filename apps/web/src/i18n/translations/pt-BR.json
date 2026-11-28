@@ -3704,6 +3704,22 @@
     " para começar"
   ],
   "99c183d2407cd36d": "Adicione um projeto para começar",
+  "16aea699895a2c19": [
+    "Pick up ",
+    {
+      "i": 1,
+      "k": "_gt_value_1",
+      "v": "v"
+    }
+  ],
+  "fa3399988eeb0a30": [
+    "· PR #",
+    {
+      "i": 1,
+      "k": "_gt_value_1",
+      "v": "v"
+    }
+  ],
   "06b6bb85f2e34802": "O que vamos construir em {project}?",
   "5a405f15d9985bd6": "O que vamos construir?",
   "613f8257a433cec4": "Mídia",

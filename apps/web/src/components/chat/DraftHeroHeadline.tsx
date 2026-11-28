@@ -43,6 +43,7 @@ import { SharedTooltipTrigger } from "../ui/shared-tooltip";
 import { InlineButton } from "../ui/button";
 import { DraftProjectName } from "./DraftProjectName";
 import { DraftHeroProjectHeading } from "./DraftHeroProjectHeading";
+import { DraftHeroLeftOff } from "./DraftHeroLeftOff";
 import { TriageDraftHero } from "./TriageDraftHero";
 
 const ADD_PROJECT_VALUE = "add-project";
@@ -366,6 +367,9 @@ export function DraftHeroHeadline({
           )}
         </h1>
       )}
+      {hasResolvedProject && !isScratchDraft ? (
+        <DraftHeroLeftOff projectRef={activeProjectRef} />
+      ) : null}
       {scratchWorkspaceRoot === null ? null : (
         <p className="mt-2 flex h-6 w-full items-center justify-center text-sm">
           {isScratchDraft ? projectSelector : orStartWithoutProject}
