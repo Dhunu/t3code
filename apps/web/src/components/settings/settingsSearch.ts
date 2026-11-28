@@ -40,6 +40,7 @@ export type SettingsPath =
   | "/settings/maintenance"
   | "/settings/labs"
   | "/settings/rules"
+  | "/settings/recipes"
   | "/settings/about"
   | "/settings/archived";
 
@@ -119,6 +120,7 @@ export const SETTINGS_SECTION_LABELS: Readonly<Record<SettingsPath, string>> = {
   "/settings/maintenance": msg("Maintenance"),
   "/settings/labs": msg("Labs"),
   "/settings/rules": msg("Rules & memory"),
+  "/settings/recipes": msg("Recipes"),
   "/settings/about": msg("About"),
   "/settings/voice": msg("Voice"),
   "/settings/archived": msg("Archive"),
@@ -163,6 +165,7 @@ const ALL_SETTINGS_NAV_GROUPS: ReadonlyArray<SettingsNavGroup> = [
       "/settings/devices",
       "/settings/scheduled-tasks",
       "/settings/rules",
+      "/settings/recipes",
     ],
   },
   {
@@ -1560,6 +1563,7 @@ const SETTINGS_CATEGORY_SCOPES: Readonly<Record<SettingsPath, SettingsSearchScop
   "/settings/maintenance": null,
   "/settings/labs": null,
   "/settings/rules": null,
+  "/settings/recipes": null,
   "/settings/about": null,
   "/settings/archived": "project-defaults",
 };

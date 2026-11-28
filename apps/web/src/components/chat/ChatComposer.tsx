@@ -2145,6 +2145,18 @@ export const ChatComposer = memo(function ChatComposer(props: ChatComposerProps)
       }
       return;
     }
+    if (item.type === "recipe") {
+      const applied = applyPromptReplacement(
+        trigger.rangeStart,
+        trigger.rangeEnd,
+        item.recipe.prompt,
+        {
+          expectedText: snapshot.value.slice(trigger.rangeStart, trigger.rangeEnd),
+        },
+      );
+      if (applied) setComposerHighlightedItemId(null);
+      return;
+    }
     if (item.type === "provider-slash-command") {
       if (item.command.name === USAGE_LIMITS_COMMAND.name && onUsageLimitsCommand) {
         const applied = applyPromptReplacement(trigger.rangeStart, trigger.rangeEnd, "", {

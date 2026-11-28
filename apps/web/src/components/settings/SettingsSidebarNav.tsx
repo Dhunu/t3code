@@ -11,6 +11,7 @@ import {
   ArchiveIcon,
   FlaskConicalIcon,
   ScrollTextIcon,
+  BookMarkedIcon,
   BotIcon,
   createLucideIcon,
   CalendarClockIcon,
@@ -116,6 +117,7 @@ const SETTINGS_SECTION_ICONS: Readonly<
   "/settings/maintenance": WrenchIcon,
   "/settings/labs": FlaskConicalIcon,
   "/settings/rules": ScrollTextIcon,
+  "/settings/recipes": BookMarkedIcon,
   "/settings/about": InfoIcon,
   "/settings/archived": ArchiveIcon,
 };

@@ -305,6 +305,7 @@ import {
 import * as AgentSessionScanner from "./project/AgentSessionScanner.ts";
 import { readGitOsAccount } from "./git/gitosAccount.ts";
 import { listForgeRules } from "./forge/rulesFiles.ts";
+import { deleteForgeRecipe, listForgeRecipes, saveForgeRecipe } from "./forge/recipes.ts";
 import * as AgentSessionImporter from "./project/AgentSessionImporter.ts";
 import * as UsageLimitSources from "./usage/UsageLimitSources.ts";
 import { requestUrl } from "./requestUrl.ts";
@@ -3228,6 +3229,9 @@ export const layerWsRpc = (
         [WS_METHODS.agentSessionsScan]: () => agentSessionScanner.scan,
         [WS_METHODS.gitosAccount]: (input) => readGitOsAccount(input.cwd),
         [WS_METHODS.forgeRulesList]: () => listForgeRules(),
+        [WS_METHODS.forgeRecipesList]: () => listForgeRecipes(),
+        [WS_METHODS.forgeRecipeSave]: (input) => saveForgeRecipe(input),
+        [WS_METHODS.forgeRecipeDelete]: (input) => deleteForgeRecipe(input.name),
         [WS_METHODS.agentSessionsImport]: (input) =>
           agentSessionImporter.importRecentAgentThreads(input),
         [WS_METHODS.assetsCreateUrl]:

@@ -533,3 +533,24 @@ export const ForgeRulesFile = Schema.Struct({
 });
 export type ForgeRulesFile = typeof ForgeRulesFile.Type;
 export const ForgeRulesListResult = Schema.Array(ForgeRulesFile);
+
+/** Forge: a saved prompt, stored as `<name>.md` in the Forge home's recipes folder. */
+export const FORGE_RECIPE_NAME_PATTERN = /^[a-z0-9][a-z0-9-]{0,47}$/;
+export const ForgeRecipeName = TrimmedNonEmptyStringSchema.check(
+  Schema.isPattern(FORGE_RECIPE_NAME_PATTERN),
+);
+export const ForgeRecipe = Schema.Struct({
+  name: Schema.String,
+  description: Schema.NullOr(Schema.String),
+  prompt: Schema.String,
+  path: Schema.String,
+});
+export type ForgeRecipe = typeof ForgeRecipe.Type;
+export const ForgeRecipesListResult = Schema.Array(ForgeRecipe);
+export const ForgeRecipeSaveInput = Schema.Struct({
+  name: ForgeRecipeName,
+  description: Schema.NullOr(Schema.String),
+  prompt: Schema.String,
+});
+export type ForgeRecipeSaveInput = typeof ForgeRecipeSaveInput.Type;
+export const ForgeRecipeDeleteInput = Schema.Struct({ name: ForgeRecipeName });

@@ -177,6 +177,10 @@ import {
   GitOsAccountInput,
   GitOsAccountResult,
   ForgeRulesListResult,
+  ForgeRecipe,
+  ForgeRecipesListResult,
+  ForgeRecipeSaveInput,
+  ForgeRecipeDeleteInput,
 } from "./git.ts";
 import {
   ReviewBranchCommitsInput,
@@ -518,6 +522,9 @@ export const WS_METHODS = {
   agentSessionsScan: "agentSessions.scan",
   gitosAccount: "gitos.account",
   forgeRulesList: "forge.rulesList",
+  forgeRecipesList: "forge.recipesList",
+  forgeRecipeSave: "forge.recipeSave",
+  forgeRecipeDelete: "forge.recipeDelete",
   agentSessionsImport: "agentSessions.import",
   assetsCreateUrl: "assets.createUrl",
   assetsPersistChatAttachments: "assets.persistChatAttachments",
@@ -1776,6 +1783,24 @@ const WsForgeRulesListRpc = Rpc.make(WS_METHODS.forgeRulesList, {
   error: EnvironmentAuthorizationError,
 });
 
+const WsForgeRecipesListRpc = Rpc.make(WS_METHODS.forgeRecipesList, {
+  payload: Schema.Struct({}),
+  success: ForgeRecipesListResult,
+  error: EnvironmentAuthorizationError,
+});
+
+const WsForgeRecipeSaveRpc = Rpc.make(WS_METHODS.forgeRecipeSave, {
+  payload: ForgeRecipeSaveInput,
+  success: ForgeRecipe,
+  error: EnvironmentAuthorizationError,
+});
+
+const WsForgeRecipeDeleteRpc = Rpc.make(WS_METHODS.forgeRecipeDelete, {
+  payload: ForgeRecipeDeleteInput,
+  success: Schema.Void,
+  error: EnvironmentAuthorizationError,
+});
+
 const WsAgentSessionsScanRpc = Rpc.make(WS_METHODS.agentSessionsScan, {
   payload: AgentSessionScanInput,
   success: AgentSessionScanResult,
@@ -2689,6 +2714,9 @@ export const WsRpcGroup = RpcGroup.make(
   WsAgentSessionsScanRpc,
   WsGitOsAccountRpc,
   WsForgeRulesListRpc,
+  WsForgeRecipesListRpc,
+  WsForgeRecipeSaveRpc,
+  WsForgeRecipeDeleteRpc,
   WsAgentSessionsImportRpc,
   WsAssetsCreateUrlRpc,
   WsAssetsPersistChatAttachmentsRpc,

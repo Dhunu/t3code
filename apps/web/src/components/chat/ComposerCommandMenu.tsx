@@ -14,9 +14,11 @@ import {
   type ScopedThreadRef,
   type ServerProviderSkill,
   type ServerProviderSlashCommand,
+  type ForgeRecipe,
 } from "@t3tools/contracts";
 import {
   BlocksIcon,
+  BookMarkedIcon,
   FolderIcon,
   MessagesSquareIcon,
   PackageIcon,
@@ -90,6 +92,13 @@ export type ComposerCommandItem =
       type: "environment";
       environmentId: EnvironmentId;
       machine: EnvironmentMachineKind;
+      label: string;
+      description: string;
+    }
+  | {
+      id: string;
+      type: "recipe";
+      recipe: ForgeRecipe;
       label: string;
       description: string;
     }
@@ -262,6 +271,9 @@ const ComposerCommandMenuItem = memo(function ComposerCommandMenuItem(props: {
           kind={props.item.pathKind}
           theme={props.resolvedTheme}
         />
+      ) : null}
+      {props.item.type === "recipe" ? (
+        <BookMarkedIcon aria-hidden="true" className="size-4 shrink-0 text-secondary-label" />
       ) : null}
       {props.item.type === "thread" ? (
         <MessagesSquareIcon aria-hidden="true" className="size-4 shrink-0 text-secondary-label" />

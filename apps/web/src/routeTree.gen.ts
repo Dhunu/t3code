@@ -35,6 +35,7 @@ import { Route as ChatSettingsSnapShotRouteImport } from './routes/_chat.setting
 import { Route as ChatSettingsSecretsRouteImport } from './routes/_chat.settings.secrets'
 import { Route as ChatSettingsScheduledTasksRouteImport } from './routes/_chat.settings.scheduled-tasks'
 import { Route as ChatSettingsRulesRouteImport } from './routes/_chat.settings.rules'
+import { Route as ChatSettingsRecipesRouteImport } from './routes/_chat.settings.recipes'
 import { Route as ChatSettingsProvidersRouteImport } from './routes/_chat.settings.providers'
 import { Route as ChatSettingsProjectsRouteImport } from './routes/_chat.settings.projects'
 import { Route as ChatSettingsOpenSourceLicensesRouteImport } from './routes/_chat.settings.open-source-licenses'
@@ -188,6 +189,11 @@ const ChatSettingsScheduledTasksRoute =
 const ChatSettingsRulesRoute = ChatSettingsRulesRouteImport.update({
   id: '/rules',
   path: '/rules',
+  getParentRoute: () => ChatSettingsRoute,
+} as any)
+const ChatSettingsRecipesRoute = ChatSettingsRecipesRouteImport.update({
+  id: '/recipes',
+  path: '/recipes',
   getParentRoute: () => ChatSettingsRoute,
 } as any)
 const ChatSettingsProvidersRoute = ChatSettingsProvidersRouteImport.update({
@@ -344,6 +350,7 @@ export interface FileRoutesByFullPath {
   '/settings/open-source-licenses': typeof ChatSettingsOpenSourceLicensesRoute
   '/settings/projects': typeof ChatSettingsProjectsRoute
   '/settings/providers': typeof ChatSettingsProvidersRoute
+  '/settings/recipes': typeof ChatSettingsRecipesRoute
   '/settings/rules': typeof ChatSettingsRulesRoute
   '/settings/scheduled-tasks': typeof ChatSettingsScheduledTasksRoute
   '/settings/secrets': typeof ChatSettingsSecretsRoute
@@ -393,6 +400,7 @@ export interface FileRoutesByTo {
   '/settings/open-source-licenses': typeof ChatSettingsOpenSourceLicensesRoute
   '/settings/projects': typeof ChatSettingsProjectsRoute
   '/settings/providers': typeof ChatSettingsProvidersRoute
+  '/settings/recipes': typeof ChatSettingsRecipesRoute
   '/settings/rules': typeof ChatSettingsRulesRoute
   '/settings/scheduled-tasks': typeof ChatSettingsScheduledTasksRoute
   '/settings/secrets': typeof ChatSettingsSecretsRoute
@@ -444,6 +452,7 @@ export interface FileRoutesById {
   '/_chat/settings/open-source-licenses': typeof ChatSettingsOpenSourceLicensesRoute
   '/_chat/settings/projects': typeof ChatSettingsProjectsRoute
   '/_chat/settings/providers': typeof ChatSettingsProvidersRoute
+  '/_chat/settings/recipes': typeof ChatSettingsRecipesRoute
   '/_chat/settings/rules': typeof ChatSettingsRulesRoute
   '/_chat/settings/scheduled-tasks': typeof ChatSettingsScheduledTasksRoute
   '/_chat/settings/secrets': typeof ChatSettingsSecretsRoute
@@ -495,6 +504,7 @@ export interface FileRouteTypes {
     | '/settings/open-source-licenses'
     | '/settings/projects'
     | '/settings/providers'
+    | '/settings/recipes'
     | '/settings/rules'
     | '/settings/scheduled-tasks'
     | '/settings/secrets'
@@ -544,6 +554,7 @@ export interface FileRouteTypes {
     | '/settings/open-source-licenses'
     | '/settings/projects'
     | '/settings/providers'
+    | '/settings/recipes'
     | '/settings/rules'
     | '/settings/scheduled-tasks'
     | '/settings/secrets'
@@ -594,6 +605,7 @@ export interface FileRouteTypes {
     | '/_chat/settings/open-source-licenses'
     | '/_chat/settings/projects'
     | '/_chat/settings/providers'
+    | '/_chat/settings/recipes'
     | '/_chat/settings/rules'
     | '/_chat/settings/scheduled-tasks'
     | '/_chat/settings/secrets'
@@ -803,6 +815,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ChatSettingsRulesRouteImport
       parentRoute: typeof ChatSettingsRoute
     }
+    '/_chat/settings/recipes': {
+      id: '/_chat/settings/recipes'
+      path: '/recipes'
+      fullPath: '/settings/recipes'
+      preLoaderRoute: typeof ChatSettingsRecipesRouteImport
+      parentRoute: typeof ChatSettingsRoute
+    }
     '/_chat/settings/providers': {
       id: '/_chat/settings/providers'
       path: '/providers'
@@ -980,6 +999,7 @@ interface ChatSettingsRouteChildren {
   ChatSettingsOpenSourceLicensesRoute: typeof ChatSettingsOpenSourceLicensesRoute
   ChatSettingsProjectsRoute: typeof ChatSettingsProjectsRoute
   ChatSettingsProvidersRoute: typeof ChatSettingsProvidersRoute
+  ChatSettingsRecipesRoute: typeof ChatSettingsRecipesRoute
   ChatSettingsRulesRoute: typeof ChatSettingsRulesRoute
   ChatSettingsScheduledTasksRoute: typeof ChatSettingsScheduledTasksRoute
   ChatSettingsSecretsRoute: typeof ChatSettingsSecretsRoute
@@ -1011,6 +1031,7 @@ const ChatSettingsRouteChildren: ChatSettingsRouteChildren = {
   ChatSettingsOpenSourceLicensesRoute: ChatSettingsOpenSourceLicensesRoute,
   ChatSettingsProjectsRoute: ChatSettingsProjectsRoute,
   ChatSettingsProvidersRoute: ChatSettingsProvidersRoute,
+  ChatSettingsRecipesRoute: ChatSettingsRecipesRoute,
   ChatSettingsRulesRoute: ChatSettingsRulesRoute,
   ChatSettingsScheduledTasksRoute: ChatSettingsScheduledTasksRoute,
   ChatSettingsSecretsRoute: ChatSettingsSecretsRoute,

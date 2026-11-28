@@ -27,6 +27,7 @@ import {
 import { formatProviderSkillDisplayName } from "@t3tools/shared/inlineSkills";
 
 import type { ComposerTrigger } from "../../composer-logic";
+import { matchForgeRecipes, useForgeRecipes } from "../../state/forgeRecipes";
 import type { DraftId } from "../../composerDraftStore";
 import { basenameOfPath } from "../../pierre-icons";
 import {
@@ -135,6 +136,9 @@ export function useComposerMenuItems({
   );
   // The user's machines feed `@` machine matches; the catalog summary is cheap and stable.
   const environmentIdentities = useEnvironmentIdentities();
+  const { recipes } = useForgeRecipes(
+    composerTrigger?.kind === "slash-command" ? environmentId : null,
+  );
   const environmentMachines = useEnvironmentMachines();
   const offersMachines = useAtomValue(offersLinkedEnvironmentsAtom(environmentId));
   const mentionableEnvironments = environmentIdentities.map((identity) => ({
@@ -329,7 +333,15 @@ export function useComposerMenuItems({
         [...builtInSlashCommandItems, ...visibleProviderSlashCommandItems, ...skillItems],
         composerTrigger.rangeStart === 0,
       );
-      return searchSlashCommandItems(slashCommandItems, query);
+      // Forge: saved recipes follow the built-in and provider commands.
+      const recipeItems = matchForgeRecipes(recipes ?? [], query).map((recipe) => ({
+        id: `recipe:${recipe.name}`,
+        type: "recipe" as const,
+        recipe,
+        label: `/recipe:${recipe.name}`,
+        description: recipe.description ?? recipe.prompt.slice(0, 120),
+      }));
+      return [...searchSlashCommandItems(slashCommandItems, query), ...recipeItems];
     }
     if (composerTrigger.kind === "skill") {
       return searchProviderSkills(selectedProviderSkills, composerTrigger.query).map((skill) => ({
