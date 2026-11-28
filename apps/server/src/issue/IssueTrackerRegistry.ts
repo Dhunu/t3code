@@ -46,9 +46,14 @@ const STANDALONE_TRACKERS = [
   TwikDriver.make,
 ];
 
+// Forge: Linear and Jira are unplugged; their packages stay so merges from T3 Code stay easy.
+const FORGE_UNPLUGGED_TRACKERS: ReadonlySet<string> = new Set(["linear", "jira"]);
+
 const make = Effect.gen(function* () {
   const drivers = yield* BuiltInDrivers.SourceControlDrivers;
-  const standalone = yield* Effect.all(STANDALONE_TRACKERS);
+  const standalone = (yield* Effect.all(STANDALONE_TRACKERS)).filter(
+    (tracker) => !FORGE_UNPLUGGED_TRACKERS.has(tracker.kind),
+  );
   return fromTrackers([...drivers.flatMap(({ instance }) => instance.issues ?? []), ...standalone]);
 });
 

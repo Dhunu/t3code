@@ -6,10 +6,13 @@ import {
   sourceControlDefinitions,
 } from "./sourceControlDefinitions.ts";
 
-it("runs a driver for every host the server and clients read, in their order", () => {
-  expect(BUILT_IN_SOURCE_CONTROL_DRIVER_LIST.map((driver) => driver.definition)).toEqual(
-    sourceControlDefinitions.definitions,
+// Forge: only GitHub is plugged in; other hosts read as unsupported, as a flagged-off host does.
+it("runs a driver for each plugged-in host, in the registry's order", () => {
+  const plugged = BUILT_IN_SOURCE_CONTROL_DRIVER_LIST.map((driver) => driver.definition);
+  expect(plugged).toEqual(
+    sourceControlDefinitions.definitions.filter((definition) => plugged.includes(definition)),
   );
+  expect(plugged.map((definition) => definition.kind)).toEqual(["github"]);
 });
 
 it.each([

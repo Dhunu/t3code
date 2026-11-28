@@ -12,6 +12,10 @@ import * as TanStackSourceDriver from "@t3tools/source-control-tanstack-source/s
  * In the shared registry's order, which is the order hosts are listed and probed in. Feature
  * flags leave some out; see `builtInDrivers.ts`.
  */
+// Forge: only GitHub is plugged in. The other hosts' packages stay, unplugged, so merges from
+// T3 Code stay easy; add a kind here to plug one back in.
+const FORGE_SOURCE_CONTROL_KINDS: ReadonlySet<string> = new Set(["github"]);
+
 export const BUILT_IN_SOURCE_CONTROL_DRIVER_LIST = [
   GitHubDriver.driver,
   CursorOriginDriver.driver,
@@ -21,7 +25,7 @@ export const BUILT_IN_SOURCE_CONTROL_DRIVER_LIST = [
   ForgejoDriver.driver,
   BitbucketDriver.driver,
   AzureDevOpsDriver.driver,
-];
+].filter((driver) => FORGE_SOURCE_CONTROL_KINDS.has(driver.kind));
 
 export const sourceControlDefinitions = builtInSourceControlDefinitions;
 
