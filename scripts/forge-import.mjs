@@ -44,12 +44,42 @@ if (resync) {
   console.log(`forge-import: backed up Forge's database to ${backup}`);
 }
 
+// T3 Code keeps an idle chat's agent session open, which the rebuild reads as work to resume and
+// skips. Import a consistent snapshot instead, with sessions of threads that have no run in
+// progress marked stopped there; threads mid-run are still skipped. ~/.t3 itself is only read.
+const snapshot = NodePath.join(forge, "t3-snapshot.sqlite");
+NodeFS.rmSync(snapshot, { force: true });
+const snapshotResult = NodeChildProcess.spawnSync("sqlite3", [
+  NodePath.join(from, "statev2.sqlite"),
+  `.backup '${snapshot.replaceAll("'", "''")}'`,
+]);
+if (snapshotResult.status !== 0) {
+  console.error(`forge-import: could not snapshot T3 Code's database: ${snapshotResult.stderr}`);
+  process.exit(1);
+}
+{
+  const sqlite = new NodeSqlite.DatabaseSync(snapshot);
+  const busy = `SELECT thread_id FROM orchestration_v2_projection_runs
+    WHERE status IN ('preparing', 'starting', 'running', 'waiting', 'queued')`;
+  sqlite.exec(`UPDATE orchestration_v2_projection_provider_threads SET status = 'idle'
+    WHERE status = 'active' AND thread_id NOT IN (${busy})`);
+  sqlite.exec(`UPDATE orchestration_v2_projection_provider_sessions SET status = 'stopped'
+    WHERE status NOT IN ('stopped', 'error')
+      AND (thread_id IS NULL OR thread_id NOT IN (${busy}))
+      AND provider_session_id NOT IN (
+        SELECT provider_session_id FROM orchestration_v2_projection_provider_session_bindings
+        WHERE thread_id IN (${busy}))`);
+  sqlite.close();
+}
+
 // migrate-dev-db skips thread families a server would resume, so both apps never drive one session.
 // shortcut: "all" is a large limit; migrate-dev-db has no unlimited flag.
 const result = NodeChildProcess.spawnSync(
   process.execPath,
   [
     "apps/server/scripts/migrate-dev-db.ts",
+    "--source",
+    snapshot,
     "--base-dir",
     forge,
     "--projects",
@@ -59,6 +89,7 @@ const result = NodeChildProcess.spawnSync(
   ],
   { stdio: "inherit", cwd: NodePath.join(import.meta.dirname, "..") },
 );
+NodeFS.rmSync(snapshot, { force: true });
 if (result.status !== 0) {
   console.error("forge-import: database import failed; ~/.t3 was not modified.");
   process.exit(result.status ?? 1);
