@@ -6,6 +6,35 @@ cd "$(dirname "$0")/.."
 # Vite+ and rustup live outside the default PATH on this machine.
 export PATH="$HOME/.local/share/vite-plus/bin:/opt/homebrew/opt/rustup/bin:$HOME/.cargo/bin:$PATH"
 
+# Sign with one fixed self-signed certificate so the keychain's "Always Allow" for
+# "Forge Safe Storage" survives rebuilds (an ad-hoc signature changes every build).
+# Its own keychain, so unlocking it never needs the login password.
+SIGN_DIR="$HOME/.forge/signing"
+SIGN_KC="$SIGN_DIR/forge-signing.keychain-db"
+ensure_signing_identity() {
+  mkdir -p "$SIGN_DIR" && chmod 700 "$SIGN_DIR"
+  [ -f "$SIGN_DIR/keychain-password" ] || (umask 077 && openssl rand -hex 24 >"$SIGN_DIR/keychain-password")
+  pw=$(cat "$SIGN_DIR/keychain-password")
+  if [ ! -f "$SIGN_DIR/cert.pem" ] || [ ! -f "$SIGN_KC" ]; then
+    rm -f "$SIGN_KC"
+    printf '[req]\ndistinguished_name=dn\nx509_extensions=ext\nprompt=no\n[dn]\nCN=Forge Local\n[ext]\nbasicConstraints=critical,CA:false\nkeyUsage=critical,digitalSignature\nextendedKeyUsage=critical,codeSigning\n' >"$SIGN_DIR/cert.cnf"
+    (umask 077 && openssl req -x509 -newkey rsa:2048 -nodes -keyout "$SIGN_DIR/key.pem" \
+      -out "$SIGN_DIR/cert.pem" -days 3650 -config "$SIGN_DIR/cert.cnf" 2>/dev/null)
+    p12pw=$(openssl rand -hex 12)
+    openssl pkcs12 -export -legacy -inkey "$SIGN_DIR/key.pem" -in "$SIGN_DIR/cert.pem" -name "Forge Local" \
+      -out "$SIGN_DIR/id.p12" -passout "pass:$p12pw" 2>/dev/null
+    security create-keychain -p "$pw" "$SIGN_KC"
+    security set-keychain-settings "$SIGN_KC"
+    security unlock-keychain -p "$pw" "$SIGN_KC"
+    security import "$SIGN_DIR/id.p12" -k "$SIGN_KC" -P "$p12pw" -T /usr/bin/codesign >/dev/null
+    security set-key-partition-list -S apple-tool:,apple:,codesign: -s -k "$pw" "$SIGN_KC" >/dev/null
+    rm -f "$SIGN_DIR/key.pem" "$SIGN_DIR/id.p12"
+  fi
+  security unlock-keychain -p "$pw" "$SIGN_KC"
+  SIGN_ID=$(openssl x509 -in "$SIGN_DIR/cert.pem" -noout -fingerprint -sha1 | sed 's/.*=//; s/://g')
+}
+ensure_signing_identity
+
 rm -f release/Forge-*
 node scripts/build-desktop-artifact.ts --platform mac --target dmg
 zip=$(ls release/Forge-*-arm64.zip)
@@ -22,7 +51,8 @@ fi
 
 rm -rf /Applications/Forge.app
 ditto -x -k "$zip" /Applications
-# Local unsigned build: clear quarantine so Gatekeeper opens it.
+# Local build: clear quarantine so Gatekeeper opens it, then re-sign with the fixed identity.
 xattr -dr com.apple.quarantine /Applications/Forge.app
+codesign --force --deep --sign "$SIGN_ID" --keychain "$SIGN_KC" /Applications/Forge.app
 open -a /Applications/Forge.app
 echo "forge-install: installed $(basename "$zip" .zip) and reopened Forge."
