@@ -39,7 +39,6 @@ export function ComposerModePicker({
             type="button"
             variant={mode === "normal" ? "ghost" : "secondary"}
             size="icon-sm"
-            onPointerDown={(event) => event.preventDefault()}
             aria-label={gt("Working mode: {mode}", { mode: labels[mode] })}
           />
         }
