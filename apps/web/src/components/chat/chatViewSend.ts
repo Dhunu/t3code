@@ -48,7 +48,7 @@ import {
   waitForRevertedMessage,
 } from "../ChatView.logic";
 import { readPreparedConnection } from "../../state/session";
-import { recallComposerMessage } from "./composerPromptHistory";
+import { buildComposerPromptHistoryEntries, recallComposerMessage } from "./composerPromptHistory";
 
 // Kept per route so a send in flight, and the multiple-model selections, survive
 // ChatView remounting while the user navigates.
@@ -433,4 +433,24 @@ export function prepareTurnAttachments(input: {
       };
     }),
   );
+}
+
+/**
+ * Forge prompt rescue: after an interrupt, the last message you typed goes back into an empty
+ * composer so it can be edited and resent. A draft you already started is left alone.
+ */
+export function rescueInterruptedPrompt(
+  draftTarget: ScopedThreadRef | DraftId,
+  messages: Parameters<typeof buildComposerPromptHistoryEntries>[0],
+): boolean {
+  const store = useComposerDraftStore.getState();
+  if ((store.getComposerDraft(draftTarget)?.prompt ?? "").trim().length > 0) return false;
+  const last = buildComposerPromptHistoryEntries(messages).at(-1);
+  if (last === undefined) return false;
+  store.setPrompt(draftTarget, last.prompt);
+  store.addThreadContexts(draftTarget, last.mentions.threadContexts, { appendReference: false });
+  store.addEnvironmentContexts(draftTarget, last.mentions.environmentContexts, {
+    appendReference: false,
+  });
+  return true;
 }

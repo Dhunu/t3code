@@ -318,6 +318,8 @@ import { ComposerControlsBar } from "./ComposerControlsBar";
 import { composerCommandKeyHandler } from "./composerCommandKey";
 import { promptSuggestionToAccept, usePromptSuggestion } from "./usePromptSuggestion";
 import { useFreshSessionArmed } from "./freshSessionArms";
+import { ComposerContextMeter } from "./ComposerContextMeter";
+import type { ContextWindowSnapshot } from "@t3tools/client-runtime/state/context-window";
 
 function consumePasteAsTextShortcut(deadline: { current: number }): boolean {
   const armed = Date.now() <= deadline.current;
@@ -420,6 +422,8 @@ export interface ChatComposerProps {
   canSteer: boolean;
   bannerItems: readonly ComposerBannerStackItem[];
   resumeCompactionTokens: number | null;
+  /** Forge: fill of the context window, for the meter beside the send button. */
+  contextWindow?: ContextWindowSnapshot | null | undefined;
   keepFullHistory: boolean;
   onToggleKeepFullHistory: () => void;
   onUsageLimitsCommand?: (() => void) | undefined;
@@ -4163,6 +4167,7 @@ export const ChatComposer = memo(function ChatComposer(props: ChatComposerProps)
                     keepFullHistory={props.keepFullHistory}
                     onToggleKeepFullHistory={props.onToggleKeepFullHistory}
                   >
+                    <ComposerContextMeter usage={props.contextWindow ?? null} />
                     {speechInput.available ? (
                       <>
                         <ComposerSpeechRecordingPill

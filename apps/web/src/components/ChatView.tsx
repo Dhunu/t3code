@@ -419,7 +419,11 @@ import {
 } from "./chat/useSystemComposerBanners";
 import { useDraftHeroLayoutTransition } from "./chat/useDraftHeroLayoutTransition";
 import { useLocalDispatchState } from "./chat/useLocalDispatchState";
-import { draftFanoutSelectionsAtom, draftSendState } from "./chat/chatViewSend";
+import {
+  draftFanoutSelectionsAtom,
+  draftSendState,
+  rescueInterruptedPrompt,
+} from "./chat/chatViewSend";
 import {
   isCompactCommandMessage,
   type LocalThreadErrorEntry,
@@ -2005,6 +2009,13 @@ export default function ChatView(props: ChatViewProps) {
       setThreadError(
         activeThread.id,
         thrownErrorMessage(error, m) ?? gt("Failed to interrupt the current turn."),
+      );
+      return;
+    }
+    if (result._tag !== "Failure") {
+      rescueInterruptedPrompt(
+        composerDraftTarget,
+        timelineEntries.flatMap((entry) => (entry.kind === "message" ? [entry.message] : [])),
       );
     }
   };
@@ -3930,6 +3941,7 @@ export default function ChatView(props: ChatViewProps) {
                                     : composerBannerItems
                                 }
                                 resumeCompactionTokens={resumeCompactionTokens}
+                                contextWindow={activeContextWindow}
                                 keepFullHistory={keepFullHistory}
                                 onToggleKeepFullHistory={toggleKeepFullHistoryStable}
                                 sideChatAvailable={sideChat.available}
