@@ -39,6 +39,14 @@ const T3_FILE_ICON_SPRITE = `
   <symbol id="t3-tree-icon-loading" viewBox="0 0 24 24">
     <path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M21 12a9 9 0 1 1-6.219-8.56" />
   </symbol>
+  <!-- Lucide Pencil icon, ISC license. Forge: a file the agent edited this run. -->
+  <symbol id="t3-tree-icon-agent-edit" viewBox="0 0 24 24">
+    <path fill="none" style="stroke: light-dark(#c2410c, #fb923c)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M21.17 6.81a1 1 0 0 0-3.99-3.99L3.84 16.17a2 2 0 0 0-.5.83l-1.32 4.35a.5.5 0 0 0 .62.62l4.35-1.32a2 2 0 0 0 .83-.5zM15 5l4 4" />
+  </symbol>
+  <!-- Lucide Eye icon, ISC license. Forge: a file the agent read this run. -->
+  <symbol id="t3-tree-icon-agent-read" viewBox="0 0 24 24">
+    <path fill="none" style="stroke: light-dark(#2563eb, #60a5fa)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M2.06 12.35a1 1 0 0 1 0-.7 10.75 10.75 0 0 1 19.88 0 1 1 0 0 1 0 .7 10.75 10.75 0 0 1-19.88 0M12 9a3 3 0 1 0 0 6 3 3 0 1 0 0-6" />
+  </symbol>
   <!-- Lucide Diff icon, ISC license. -->
   <symbol id="t3-file-icon-diff" viewBox="0 0 24 24">
     <path fill="none" style="stroke: light-dark(#199f43, #5ecc71)" stroke-width="2" stroke-linecap="round" d="M12 3v14M5 10h14M5 21h14" />

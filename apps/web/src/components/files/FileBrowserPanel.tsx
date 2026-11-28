@@ -8,6 +8,7 @@ import type {
 } from "@pierre/trees";
 import type { ContextMenuSource, EnvironmentId, ProjectEntry } from "@t3tools/contracts";
 import { FileTree, useFileTree, useFileTreeSearch, useFileTreeSelector } from "@pierre/trees/react";
+import type { AgentFileTouch } from "../../state/agentTouchedFiles";
 import { settlePromise } from "@t3tools/client-runtime/state/runtime";
 import { serializeComposerFileLink } from "@t3tools/shared/composerTrigger";
 import * as AsyncResult from "effect/reactivity/AsyncResult";
@@ -65,6 +66,8 @@ interface FileBrowserPanelProps {
   onRefreshSelectedFile?: () => void;
   workspaceMutationId: string | null;
   answersPanelFind?: boolean;
+  /** Forge: files the agent read or edited in the latest run, by panel-relative path. */
+  agentTouched?: ReadonlyMap<string, AgentFileTouch> | undefined;
 }
 
 function treePath(entry: ProjectEntry): string {
@@ -179,6 +182,7 @@ export default function FileBrowserPanel({
   workspaceMutationId,
   hostFolder = false,
   answersPanelFind = false,
+  agentTouched,
 }: FileBrowserPanelProps) {
   const panelPath = (relativePath: string) =>
     hostFolder ? joinHostPath(cwd, relativePath) : relativePath;
@@ -314,6 +318,7 @@ export default function FileBrowserPanel({
   );
 
   const loadingDirectoriesRef = useRef(loadingDirectories);
+  const agentTouchedRef = useRef(agentTouched);
   const revalidateDirectory = useStableCallback(revalidate);
   const dragMention = createFileTreeDragMentionController(
     hostFolder ? { mentionPath: (path: string) => joinHostPath(cwd, path) } : {},
@@ -352,14 +357,26 @@ export default function FileBrowserPanel({
       const open = row.kind === "directory" && row.isExpanded;
       // Pierre calls this for the rows it renders, which is the only sign of what is on screen.
       revalidateDirectory(open ? path : path.slice(0, Math.max(0, path.lastIndexOf("/"))));
-      return open && loadingDirectoriesRef.current.has(path)
-        ? { icon: "t3-tree-icon-loading", title: gt("Loading…") }
-        : null;
+      if (open && loadingDirectoriesRef.current.has(path)) {
+        return { icon: "t3-tree-icon-loading", title: gt("Loading…") };
+      }
+      const touch = row.kind === "directory" ? undefined : agentTouchedRef.current?.get(path);
+      return touch === "edit"
+        ? { icon: "t3-tree-icon-agent-edit", title: gt("The agent edited this file") }
+        : touch === "read"
+          ? { icon: "t3-tree-icon-agent-read", title: gt("The agent read this file") }
+          : null;
     },
     search: false,
     onSearchChange: (value) => setQuery(value ?? ""),
     unsafeCSS: PIERRE_TREE_UNSAFE_CSS,
   });
+  // oxlint-disable-next-line t3code/no-unreasoned-state-sync -- makes the Pierre tree model re-render row decorations when the agent's touched files change
+  useEffect(() => {
+    if (agentTouchedRef.current === agentTouched) return;
+    agentTouchedRef.current = agentTouched;
+    model.setComposition(model.getComposition());
+  }, [agentTouched, model]);
   // oxlint-disable-next-line t3code/no-unreasoned-state-sync -- makes the Pierre tree model re-render row decorations when loading directories change
   useEffect(() => {
     if (loadingDirectoriesRef.current === loadingDirectories) return;

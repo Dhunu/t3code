@@ -5788,6 +5788,8 @@
   "b3a779a7cf9fccab": "请为此项目打开一个对话后重试。",
   "e3796d26e9912913": "对话当前无法接收输入。",
   "4ff72c2acc7f6656": "加载中…",
+  "b714be9753eb6770": "The agent edited this file",
+  "2ab07fe2b7e9c8b5": "The agent read this file",
   "69858f722a57708c": "搜索 {projectName} 文件",
   "e1e1094e43a5f3d7": "{error} 点击重试。",
   "ddb58ada5516a46d": "{projectName} 文件",

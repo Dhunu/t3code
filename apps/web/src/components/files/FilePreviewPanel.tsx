@@ -69,6 +69,7 @@ import { MediaVideoPlayer } from "~/components/media/MediaVideoPlayer";
 import { MediaActions, type MediaActionSource } from "~/components/media/MediaActions";
 import { useRemoteOpenState } from "~/remoteOpen";
 import { useClientSettings } from "~/hooks/useSettings";
+import { relativeToWorkspace, useAgentTouchedFiles } from "../../state/agentTouchedFiles";
 import { useTheme } from "~/hooks/useTheme";
 import { useStableCallback } from "~/hooks/useStableCallback";
 import { getLocalStorageItem, setLocalStorageItem, useLocalStorage } from "~/hooks/useLocalStorage";
@@ -1288,6 +1289,9 @@ export default function FilePreviewPanel({
   const { resolvedTheme } = useTheme();
   const defaultWordWrap = useClientSettings((settings) => settings.wordWrap);
   const [wordWrapOverride, setWordWrapOverride] = useState<boolean | null>(null);
+  // Forge: mark the files the agent read or edited in the thread's latest run.
+  const agentTouchedAbsolute = useAgentTouchedFiles(threadRef);
+  const agentTouched = relativeToWorkspace(agentTouchedAbsolute, cwd);
   const wordWrap = wordWrapOverride ?? defaultWordWrap;
   const canOperatePreview = useEnvironmentScope(environmentId, AuthPreviewOperateScope);
   const primaryEnvironmentId = usePrimaryEnvironmentId();
@@ -1951,6 +1955,7 @@ export default function FilePreviewPanel({
                 onOpenFile={onOpenFile}
                 answersPanelFind={!previewPath}
                 workspaceMutationId={workspaceMutationId}
+                agentTouched={hostFolderPath === null ? agentTouched : undefined}
                 {...(previewPath && !isMedia && !isPdf
                   ? {
                       onRefreshSelectedFile: () => {

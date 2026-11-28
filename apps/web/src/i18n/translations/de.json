@@ -5783,6 +5783,8 @@
   "b3a779a7cf9fccab": "Öffne einen Chat für dieses Projekt und versuche es erneut.",
   "e3796d26e9912913": "Der Chat kann gerade keine Eingaben annehmen.",
   "4ff72c2acc7f6656": "Wird geladen…",
+  "b714be9753eb6770": "The agent edited this file",
+  "2ab07fe2b7e9c8b5": "The agent read this file",
   "69858f722a57708c": "Dateien von {projectName} durchsuchen",
   "e1e1094e43a5f3d7": "{error} Klicke zum Wiederholen.",
   "ddb58ada5516a46d": "Dateien von {projectName}",

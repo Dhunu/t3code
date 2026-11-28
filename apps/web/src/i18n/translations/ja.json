@@ -5766,6 +5766,8 @@
   "b3a779a7cf9fccab": "このプロジェクトのチャットを開いてから、もう一度お試しください。",
   "e3796d26e9912913": "チャットは現在入力を受け付けられません。",
   "4ff72c2acc7f6656": "読み込んでいます…",
+  "b714be9753eb6770": "The agent edited this file",
+  "2ab07fe2b7e9c8b5": "The agent read this file",
   "69858f722a57708c": "{projectName} のファイルを検索",
   "e1e1094e43a5f3d7": "{error} クリックして再試行してください。",
   "ddb58ada5516a46d": "{projectName} のファイル",
