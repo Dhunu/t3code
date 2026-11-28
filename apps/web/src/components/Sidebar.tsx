@@ -200,6 +200,7 @@ import {
   ADD_PROJECT_SCOPE_ITEM_VALUE,
   filterSidebarProjectScopeItems,
   firstValidTimestampMs,
+  isForgeNowThread,
   isSidebarNestedLinkClick,
   isTrailingDoubleClick,
   orderItemsByPreferredIds,
@@ -382,6 +383,7 @@ interface SidebarThreadPartitionInput {
   readonly connectedEnvironmentIds: readonly EnvironmentId[];
   readonly optimisticDrop: SidebarOptimisticDrop | null;
   readonly workingShelfEnabled: boolean;
+  readonly nowShelfEnabled: boolean;
   /** Boring mode: folders list active threads by the user's latest message. */
   readonly sortActiveBySend: boolean;
   // Snooze wakes, the queued-turn grace and the Working shelf's exit grace depend
@@ -469,9 +471,10 @@ function useSidebarThreads(input: {
     keepEmptyFolders: keepEmpty,
   } = input;
   const shelfRouteThreadKey = routeRowThreadKey === departingThreadKey ? null : routeRowThreadKey;
-  // Folders already separate the work, so boring mode has no Working shelf.
-  const workingShelfEnabled =
-    useClientSettings((s) => s.sidebarWorkingShelfEnabled) && folderGroups === null;
+  const shelfSetting = useClientSettings((s) => s.sidebarWorkingShelfEnabled);
+  const workingShelfEnabled = shelfSetting && folderGroups === null;
+  // Forge: folder view gets a Now shelf instead, for live and unopened finished threads.
+  const nowShelfEnabled = shelfSetting && folderGroups !== null;
   const inboxReturnsVersion = useSyncExternalStore(
     inboxReturns.subscribe,
     inboxReturns.getSnapshot,
@@ -516,6 +519,7 @@ function useSidebarThreads(input: {
     connectedEnvironmentIds,
     optimisticDrop,
     workingShelfEnabled,
+    nowShelfEnabled,
     sortActiveBySend: folderGroups !== null,
     clockKey: `${nowMinute}:${snoozeWakeClock}:${inboxReturnsVersion}`,
   });
@@ -667,6 +671,7 @@ function partitionSidebarThreads(input: SidebarThreadPartitionInput) {
     serverConfigs,
     optimisticDrop,
     workingShelfEnabled,
+    nowShelfEnabled,
     sortActiveBySend,
   } = input;
   const preciseNow = new Date().toISOString();
@@ -676,8 +681,9 @@ function partitionSidebarThreads(input: SidebarThreadPartitionInput) {
   const active: EnvironmentThreadShell[] = [];
   const working: EnvironmentThreadShell[] = [];
   const inbox = (thread: EnvironmentThreadShell, manuallyMoved = false) =>
-    workingShelfEnabled &&
-    (manuallyMoved ? isThreadWorking(thread) : inboxObservation.isWorking(thread))
+    (workingShelfEnabled &&
+      (manuallyMoved ? isThreadWorking(thread) : inboxObservation.isWorking(thread))) ||
+    (nowShelfEnabled && isForgeNowThread(thread))
       ? working
       : active;
   const snoozed: EnvironmentThreadShell[] = [];
@@ -3820,7 +3826,11 @@ export default function Sidebar({ routeReveal }: { routeReveal: SidebarRouteReve
                               key="working-shelf-header"
                               marker="working-header"
                               className="mt-auto"
-                              label={gt("Working", { $context: "sidebar section" })}
+                              label={
+                                projectFolders !== null
+                                  ? gt("Now", { $context: "sidebar section" })
+                                  : gt("Working", { $context: "sidebar section" })
+                              }
                               count={workingThreads.length}
                               toggle={{
                                 expanded: workingShelfExpanded,

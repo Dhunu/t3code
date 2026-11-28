@@ -14,6 +14,7 @@ import {
   deleteSelectedThreadEntries,
   getFallbackThreadIdAfterDelete,
   hasUnseenCompletion,
+  isForgeNowThread,
   orderItemsByPreferredIds,
   pinOrderKeyBetween,
   resolveSidebarSweepKeys,
@@ -363,6 +364,28 @@ describe("resolveSidebarRowStatus", () => {
     expect(hasUnseenCompletion(opened)).toBe(false);
     // A runtime failure without a failed run has no date, so a visit cannot settle it.
     expect(resolveSidebarRowStatus({ ...opened, latestRun: null })).toBe("failed");
+  });
+
+  it("keeps live, failed and unopened finished threads on the Now shelf", () => {
+    const idle = { ...failedRuntime, status: "idle" as const, lastError: null };
+    const done = { ...failed, runtime: idle, latestRun: makeLatestRun() };
+    expect(isForgeNowThread({ ...done, lastVisitedAt: "2026-03-09T10:01:00.000Z" })).toBe(true);
+    expect(isForgeNowThread({ ...done, lastVisitedAt: "2026-03-09T10:06:00.000Z" })).toBe(false);
+    expect(isForgeNowThread({ ...failed, lastVisitedAt: undefined })).toBe(true);
+    expect(
+      isForgeNowThread({ ...done, runtime: null, lastVisitedAt: "2026-03-09T10:06:00.000Z" }),
+    ).toBe(false);
+    const running = { ...idle, status: "running" as const, activeRunId: RunId.make("turn-2") };
+    expect(
+      isForgeNowThread({ ...done, runtime: running, lastVisitedAt: "2026-03-09T10:06:00.000Z" }),
+    ).toBe(true);
+    expect(
+      isForgeNowThread({
+        ...done,
+        hasPendingApprovals: true,
+        lastVisitedAt: "2026-03-09T10:06:00.000Z",
+      }),
+    ).toBe(true);
   });
 
   it("does not show a stopped run as an unseen completion", () => {

@@ -994,6 +994,17 @@ export function resolveSidebarThreadStatus(thread: SidebarThreadStatusInput): Si
 }
 
 /** Sidebar row status: a failure the user has already opened settles to ready, like Done. */
+/**
+ * Forge: in folder view, threads that are running, waiting on you, or finished since you last
+ * opened them leave their project folder for the Now shelf; opening a finished one sends it back.
+ */
+export function isForgeNowThread(thread: ThreadStatusInput & SidebarThreadStatusInput): boolean {
+  const status = resolveSidebarRowStatus(thread);
+  // An idle session also reads as waiting; only a run blocked on another thread is live.
+  const live = status === "waiting" ? thread.runtime?.status === "running" : status !== "ready";
+  return live || hasUnseenCompletion(thread);
+}
+
 export function resolveSidebarRowStatus(
   thread: ThreadStatusInput & SidebarThreadStatusInput,
 ): SidebarThreadStatus {
