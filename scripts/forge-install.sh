@@ -53,6 +53,12 @@ rm -rf /Applications/Forge.app
 ditto -x -k "$zip" /Applications
 # Local build: clear quarantine so Gatekeeper opens it, then re-sign with the fixed identity.
 xattr -dr com.apple.quarantine /Applications/Forge.app
-codesign --force --deep --sign "$SIGN_ID" --keychain "$SIGN_KC" /Applications/Forge.app
+# An Apple-issued identity (its SHA-1 in ~/.forge/signing/identity) carries a team ID, which the
+# keychain's partition list needs; a self-signed one is recorded per build, so it asks again.
+if [ -s "$SIGN_DIR/identity" ]; then
+  codesign --force --deep --sign "$(cat "$SIGN_DIR/identity")" /Applications/Forge.app
+else
+  codesign --force --deep --sign "$SIGN_ID" --keychain "$SIGN_KC" /Applications/Forge.app
+fi
 open -a /Applications/Forge.app
 echo "forge-install: installed $(basename "$zip" .zip) and reopened Forge."
