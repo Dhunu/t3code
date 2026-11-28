@@ -21,6 +21,9 @@ import { cn } from "~/lib/utils";
 import { formatChatTimestampTooltip, formatDayAwareTimestamp } from "../../timestampFormat";
 import { readThreadTurnItems } from "../../state/entities";
 import { useV2ItemSupport } from "../../state/v2ItemSupport";
+import { useRunStats } from "../../state/runStats";
+import { formatContextWindowTokens } from "~/lib/contextWindow";
+import { formatDuration } from "@t3tools/shared/orchestrationTimingCopy";
 import { TimelineRowCtx, TimelineRowActivityCtx, type TimelineRow } from "./timelineRowContext";
 import { MESSAGE_HEADING_LEVEL, MessageAuthorHeading } from "./TimelineRowParts";
 import { SharedTooltipTrigger } from "../ui/shared-tooltip";
@@ -189,7 +192,55 @@ export function AssistantMetaTimelineRow({
         copyStreaming={row.assistantCopyStreaming}
         alwaysVisible
       />
+      {row.projectedItem && !row.message.streaming ? (
+        <AssistantRunStats projectedItem={row.projectedItem} />
+      ) : null}
     </div>
+  );
+}
+
+// Forge: tokens, time and tool calls for the run that produced this reply.
+function AssistantRunStats({
+  projectedItem,
+}: {
+  readonly projectedItem: NonNullable<Extract<TimelineRow, { kind: "message" }>["projectedItem"]>;
+}) {
+  const ctx = use(TimelineRowCtx);
+  const gt = useGT();
+  const m = useMessages();
+  const stats = useRunStats({
+    environmentId: ctx.activeThreadEnvironmentId,
+    threadId: projectedItem.sourceThreadId,
+    runId: projectedItem.item.runId,
+  });
+  if (stats === null) return null;
+  const parts: string[] = [];
+  if (stats.inputTokens !== null || stats.outputTokens !== null) {
+    parts.push(
+      gt("{input} in · {output} out", {
+        input: formatContextWindowTokens(stats.inputTokens ?? 0),
+        output: formatContextWindowTokens(stats.outputTokens ?? 0),
+      }),
+    );
+  }
+  if (stats.durationMs !== null) parts.push(formatDuration(stats.durationMs, m));
+  if (stats.toolCalls > 0) {
+    parts.push(gt("{count, plural, one {# tool} other {# tools}}", { count: stats.toolCalls }));
+  }
+  if (parts.length === 0) return null;
+  return (
+    <SharedTooltipTrigger
+      render={<p className="mt-0.5 text-muted-foreground/70 text-xs tabular-nums" />}
+      label={
+        stats.cachedInputTokens === null
+          ? gt("This run's usage")
+          : gt("{cached} of the input tokens came from cache", {
+              cached: formatContextWindowTokens(stats.cachedInputTokens),
+            })
+      }
+    >
+      {parts.join(" · ")}
+    </SharedTooltipTrigger>
   );
 }
 
