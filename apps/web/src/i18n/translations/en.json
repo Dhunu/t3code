@@ -4115,6 +4115,21 @@
   "d47ad54e98d33190": "Right panel is unavailable",
   "7e4b0afa9879fd43": "Restore panel size",
   "8381e38420ae57f3": "Maximize panel",
+  "e6533e352e5b8c11": "{count, plural, one {# agent running} other {# agents running}}",
+  "4f8374f08d45092d": [
+    "Plan ",
+    {
+      "i": 1,
+      "k": "_gt_value_1",
+      "v": "v"
+    },
+    "/",
+    {
+      "i": 2,
+      "k": "_gt_value_2",
+      "v": "v"
+    }
+  ],
   "7d49da3c635828ce": "Clipboard API is unavailable while copying plan.",
   "ef0e4fcee07194f4": "Failed to copy plan to the clipboard.",
   "7e2c4488f8ea9b23": "Could not copy plan",

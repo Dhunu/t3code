@@ -419,6 +419,7 @@ import {
 } from "./chat/useSystemComposerBanners";
 import { useDraftHeroLayoutTransition } from "./chat/useDraftHeroLayoutTransition";
 import { useLocalDispatchState } from "./chat/useLocalDispatchState";
+import { PlanAgentsStrip } from "./chat/PlanAgentsStrip";
 import {
   draftFanoutSelectionsAtom,
   draftSendState,
@@ -3395,6 +3396,13 @@ export default function ChatView(props: ChatViewProps) {
             />
           </div>
         )}
+        <PlanAgentsStrip
+          threadRef={
+            activeThread && isServerThread
+              ? scopeThreadRef(activeThread.environmentId, activeThread.id)
+              : null
+          }
+        />
         <ThreadNow
           key={routeThreadKey}
           attention={attentionNow}
