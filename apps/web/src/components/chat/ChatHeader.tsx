@@ -4,6 +4,7 @@ import {
   type ScopedThreadRef,
   type ThreadId,
 } from "@t3tools/contracts";
+import { ForgeFeatureGate } from "../../state/forgeFeatures";
 import { GitOsAccountChip } from "./GitOsAccountChip";
 import { contextMenuSourceOf } from "~/contextMenuSource";
 import { scopeThreadRef } from "@t3tools/client-runtime/environment";
@@ -411,10 +412,12 @@ export const ChatHeader = memo(function ChatHeader({
         </WorkspaceBreadcrumbItem>
       </WorkspaceBreadcrumb>
       {isServerThread ? <GuestShareIndicator threadRef={activeThreadRef} /> : null}
-      <GitOsAccountChip
-        environmentId={activeThreadEnvironmentId}
-        cwd={activeProject?.isScratch ? null : activeProjectCwd}
-      />
+      <ForgeFeatureGate feature="forgeGitOsChip">
+        <GitOsAccountChip
+          environmentId={activeThreadEnvironmentId}
+          cwd={activeProject?.isScratch ? null : activeProjectCwd}
+        />
+      </ForgeFeatureGate>
     </div>
   );
 });

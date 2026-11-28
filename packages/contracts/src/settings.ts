@@ -1235,6 +1235,8 @@ export const FORGE_FEATURE_KEYS = [
   "forgePlanStrip",
   "forgeLeftOff",
   "forgeLiveFileTree",
+  "forgeScreenshotButton",
+  "forgeGitOsChip",
 ] as const;
 export type ForgeFeatureKey = (typeof FORGE_FEATURE_KEYS)[number];
 const forgeFeatureFields = <Field>(field: Field) =>

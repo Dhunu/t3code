@@ -49,6 +49,14 @@ export function ForgeFeaturesSettings() {
       title: gt("Live file tree"),
       description: gt("Marks files the agent read or edited in the Files panel."),
     },
+    forgeScreenshotButton: {
+      title: gt("Screenshot button"),
+      description: gt("Composer button that attaches a screenshot of your screen."),
+    },
+    forgeGitOsChip: {
+      title: gt("GitHub account chip"),
+      description: gt("Header chip showing which GitHub account this project pushes as."),
+    },
   };
   return (
     <SettingsSection id="forge-features" title={gt("Forge features")}>

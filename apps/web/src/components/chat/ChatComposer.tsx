@@ -3682,7 +3682,9 @@ export const ChatComposer = memo(function ChatComposer(props: ChatComposerProps)
   const composerAttachButton = showComposerAttachAction ? (
     <>
       <ComposerAttachButton onOpenPicker={() => composerAttachInputRef.current?.click()} />
-      <ComposerScreenshotButton addComposerAttachments={addComposerAttachments} />
+      <ForgeFeatureGate feature="forgeScreenshotButton">
+        <ComposerScreenshotButton addComposerAttachments={addComposerAttachments} />
+      </ForgeFeatureGate>
       <ForgeFeatureGate feature="forgeThreadModes">
         <ComposerModePicker environmentId={environmentId} threadId={activeThreadId ?? null} />
       </ForgeFeatureGate>
