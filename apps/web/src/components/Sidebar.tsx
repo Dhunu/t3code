@@ -145,6 +145,7 @@ import {
   forgeSpaceOfItemValue,
   forgeSpaceOfScope,
 } from "./sidebar/forgeSpaces.logic";
+import { useForgeSpaceTheme } from "./sidebar/useForgeSpaceTheme";
 import { useCopyToClipboard } from "../hooks/useCopyToClipboard";
 import { useLocalStorage } from "../hooks/useLocalStorage";
 import { useNowMinute } from "../hooks/useNowMinute";
@@ -1200,6 +1201,7 @@ export default function Sidebar({ routeReveal }: { routeReveal: SidebarRouteReve
     findThread: (key) => threads.find((candidate) => threadShellKey(candidate) === key),
   });
   const projectScopeKeys = revealWidensScope ? [] : chosenProjectScopeKeys;
+  useForgeSpaceTheme(forgeSpaceOfScope(chosenProjectScopeKeys, forgeSpaces));
   const projectScopeKey = projectScopeKeys.length === 0 ? null : projectScopeKeys.join("\n");
   const toggleProjectScopeKey = (key: string) =>
     setProjectScopeKeys(
