@@ -2,6 +2,7 @@ import {
   ArrowLeftIcon,
   ArrowRightIcon,
   ChartNoAxesColumnIcon,
+  ListTodoIcon,
   SettingsIcon,
   WorkflowIcon,
 } from "lucide-react";
@@ -286,6 +287,10 @@ const SidebarUtilityMenu = memo(function SidebarUtilityMenu() {
     closeMobileSidebar();
     void navigate({ to: "/workflows" });
   };
+  const handleTwikClick = () => {
+    closeMobileSidebar();
+    void navigate({ to: "/twik" });
+  };
   const handleSettingsClick = () => {
     closeMobileSidebar();
     void navigate({ to: "/settings" });
@@ -343,6 +348,11 @@ const SidebarUtilityMenu = memo(function SidebarUtilityMenu() {
             />
           ) : null}
           <SidebarUsageItem onClick={handleUsageClick} />
+          <SidebarUtilityItem
+            icon={<ListTodoIcon />}
+            label={gt("Twik Tracker")}
+            onClick={handleTwikClick}
+          />
         </>
       )}
       <SidebarThreadUndoNotice />
