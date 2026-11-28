@@ -249,6 +249,15 @@ export const DesktopSnapShot = Schema.Struct({
 });
 export type DesktopSnapShot = typeof DesktopSnapShot.Type;
 
+/** Forge: the newest macOS screenshot from the screenshots folder, for one-click attach. */
+export const DesktopLatestScreenshot = Schema.Struct({
+  name: Schema.String,
+  mimeType: Schema.String,
+  dataUrl: Schema.String,
+  modifiedAt: Schema.String,
+});
+export type DesktopLatestScreenshot = typeof DesktopLatestScreenshot.Type;
+
 export const DesktopSnapShotAnimationDestination = Schema.Struct({
   id: DesktopSnapShotId,
   viewportFrame: Schema.Struct({
@@ -1162,6 +1171,8 @@ export interface DesktopBridge {
   setSnapShotShortcutSuppressed: (suppressed: boolean) => Promise<void>;
   listPendingSnapShots: () => Promise<readonly DesktopPendingSnapShot[]>;
   readSnapShot: (id: string) => Promise<DesktopSnapShot>;
+  /** Forge: optional so other bridge implementations need not provide it. */
+  readLatestScreenshot?: () => Promise<DesktopLatestScreenshot | null>;
   setSnapShotAnimationDestination: (
     destination: DesktopSnapShotAnimationDestination,
   ) => Promise<void>;

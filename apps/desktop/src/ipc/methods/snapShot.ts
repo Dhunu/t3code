@@ -10,6 +10,7 @@ import {
   DesktopCaptureConfigRequest,
   DesktopCaptureConfigPreview,
   DesktopCaptureConfigApplied,
+  DesktopLatestScreenshot,
 } from "@t3tools/contracts";
 import * as Effect from "effect/Effect";
 import * as Option from "effect/Option";
@@ -20,6 +21,7 @@ import type * as Electron from "electron";
 import * as ElectronWindow from "../../electron/ElectronWindow.ts";
 import * as ElectronDialog from "../../electron/ElectronDialog.ts";
 import * as DesktopSnapShot from "../../snapShot/DesktopSnapShot.ts";
+import * as LatestScreenshot from "../../snapShot/latestScreenshot.ts";
 import { m } from "../../i18n/messages.ts";
 import * as IpcChannels from "../channels.ts";
 import * as DesktopIpc from "../DesktopIpc.ts";
@@ -180,6 +182,16 @@ export const readSnapShot = DesktopIpc.makeIpcMethod({
   handler: Effect.fn("desktop.ipc.snapShot.read")(function* (id, event) {
     yield* ensureTrustedSnapShotSender(event);
     return yield* (yield* DesktopSnapShot.DesktopSnapShot).read(id);
+  }),
+});
+
+export const readLatestScreenshot = DesktopIpc.makeIpcMethod({
+  channel: IpcChannels.READ_LATEST_SCREENSHOT_CHANNEL,
+  payload: Schema.Void,
+  result: Schema.NullOr(DesktopLatestScreenshot),
+  handler: Effect.fn("desktop.ipc.snapShot.readLatestScreenshot")(function* (_, event) {
+    yield* ensureTrustedSnapShotSender(event);
+    return yield* Effect.promise(() => LatestScreenshot.readLatestScreenshot());
   }),
 });
 

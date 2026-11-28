@@ -522,3 +522,14 @@ export const GitOsAccountInput = Schema.Struct({ cwd: TrimmedNonEmptyStringSchem
 export type GitOsAccountInput = typeof GitOsAccountInput.Type;
 export const GitOsAccountResult = Schema.NullOr(GitOsAccount);
 export type GitOsAccountResult = typeof GitOsAccountResult.Type;
+
+/** Forge: one instruction or memory file an agent reads, for the Rules & memory page. */
+export const ForgeRulesFile = Schema.Struct({
+  group: Schema.Literals(["global", "memory", "project"]),
+  title: Schema.String,
+  path: Schema.String,
+  content: Schema.String,
+  modifiedAt: Schema.NullOr(Schema.String),
+});
+export type ForgeRulesFile = typeof ForgeRulesFile.Type;
+export const ForgeRulesListResult = Schema.Array(ForgeRulesFile);

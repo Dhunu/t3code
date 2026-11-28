@@ -176,6 +176,7 @@ import {
   VcsStatusStreamEvent,
   GitOsAccountInput,
   GitOsAccountResult,
+  ForgeRulesListResult,
 } from "./git.ts";
 import {
   ReviewBranchCommitsInput,
@@ -516,6 +517,7 @@ export const WS_METHODS = {
   filesystemGetMetadata: "filesystem.getMetadata",
   agentSessionsScan: "agentSessions.scan",
   gitosAccount: "gitos.account",
+  forgeRulesList: "forge.rulesList",
   agentSessionsImport: "agentSessions.import",
   assetsCreateUrl: "assets.createUrl",
   assetsPersistChatAttachments: "assets.persistChatAttachments",
@@ -1768,6 +1770,12 @@ const WsGitOsAccountRpc = Rpc.make(WS_METHODS.gitosAccount, {
   error: EnvironmentAuthorizationError,
 });
 
+const WsForgeRulesListRpc = Rpc.make(WS_METHODS.forgeRulesList, {
+  payload: Schema.Struct({}),
+  success: ForgeRulesListResult,
+  error: EnvironmentAuthorizationError,
+});
+
 const WsAgentSessionsScanRpc = Rpc.make(WS_METHODS.agentSessionsScan, {
   payload: AgentSessionScanInput,
   success: AgentSessionScanResult,
@@ -2680,6 +2688,7 @@ export const WsRpcGroup = RpcGroup.make(
   WsFilesystemGetMetadataRpc,
   WsAgentSessionsScanRpc,
   WsGitOsAccountRpc,
+  WsForgeRulesListRpc,
   WsAgentSessionsImportRpc,
   WsAssetsCreateUrlRpc,
   WsAssetsPersistChatAttachmentsRpc,

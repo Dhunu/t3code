@@ -10,6 +10,7 @@ import {
 import {
   ArchiveIcon,
   FlaskConicalIcon,
+  ScrollTextIcon,
   BotIcon,
   createLucideIcon,
   CalendarClockIcon,
@@ -114,6 +115,7 @@ const SETTINGS_SECTION_ICONS: Readonly<
   "/settings/secrets": KeyRoundIcon,
   "/settings/maintenance": WrenchIcon,
   "/settings/labs": FlaskConicalIcon,
+  "/settings/rules": ScrollTextIcon,
   "/settings/about": InfoIcon,
   "/settings/archived": ArchiveIcon,
 };
