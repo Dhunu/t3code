@@ -386,6 +386,10 @@ describe("resolveSidebarRowStatus", () => {
         lastVisitedAt: "2026-03-09T10:06:00.000Z",
       }),
     ).toBe(true);
+    // Never opened: new only while the run finished within the last day.
+    const unopened = { ...done, runtime: null, lastVisitedAt: undefined };
+    expect(isForgeNowThread(unopened, Date.parse("2026-03-09T12:00:00.000Z"))).toBe(true);
+    expect(isForgeNowThread(unopened, Date.parse("2026-03-11T12:00:00.000Z"))).toBe(false);
   });
 
   it("does not show a stopped run as an unseen completion", () => {

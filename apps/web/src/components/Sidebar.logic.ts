@@ -998,11 +998,27 @@ export function resolveSidebarThreadStatus(thread: SidebarThreadStatusInput): Si
  * Forge: in folder view, threads that are running, waiting on you, or finished since you last
  * opened them leave their project folder for the Now shelf; opening a finished one sends it back.
  */
-export function isForgeNowThread(thread: ThreadStatusInput & SidebarThreadStatusInput): boolean {
+export function isForgeNowThread(
+  thread: ThreadStatusInput & SidebarThreadStatusInput,
+  now = Date.now(),
+): boolean {
   const status = resolveSidebarRowStatus(thread);
   // An idle session also reads as waiting; only a run blocked on another thread is live.
   const live = status === "waiting" ? thread.runtime?.status === "running" : status !== "ready";
-  return live || hasUnseenCompletion(thread);
+  return live || hasUnseenCompletion(thread) || isFreshUnopenedCompletion(thread, now);
+}
+
+const FORGE_UNOPENED_WINDOW_MS = 24 * 60 * 60 * 1000;
+
+// Upstream never marks a thread you never opened as unread (imports would flood the list);
+// for Now, a run that finished in the last day and was never opened still counts.
+function isFreshUnopenedCompletion(thread: ThreadStatusInput, now: number): boolean {
+  if (thread.lastVisitedAt || !thread.latestRun?.completedAt) return false;
+  if (thread.latestRun.status === "interrupted" || thread.latestRun.status === "cancelled") {
+    return false;
+  }
+  const completedAt = Date.parse(thread.latestRun.completedAt);
+  return !Number.isNaN(completedAt) && now - completedAt < FORGE_UNOPENED_WINDOW_MS;
 }
 
 export function resolveSidebarRowStatus(
