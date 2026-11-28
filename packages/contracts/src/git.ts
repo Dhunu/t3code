@@ -559,6 +559,16 @@ export const ForgeRecipeDeleteInput = Schema.Struct({ name: ForgeRecipeName });
 export const ForgeThreadMode = Schema.Literals(["normal", "lazy", "teach"]);
 export type ForgeThreadMode = typeof ForgeThreadMode.Type;
 export const ForgeThreadModesResult = Schema.Record(Schema.String, ForgeThreadMode);
+/** Forge "Make this a rule": a one-line rule for a global or repository instruction file. */
+export const ForgeRuleAppendInput = Schema.Struct({
+  scope: Schema.Literals(["global", "project"]),
+  file: Schema.Literals(["CLAUDE.md", "AGENTS.md"]),
+  cwd: Schema.NullOr(Schema.String),
+  text: TrimmedNonEmptyStringSchema,
+});
+export type ForgeRuleAppendInput = typeof ForgeRuleAppendInput.Type;
+export const ForgeRuleAppendResult = Schema.Struct({ path: Schema.String });
+
 export const ForgeThreadModeSetInput = Schema.Struct({
   threadId: TrimmedNonEmptyStringSchema,
   mode: ForgeThreadMode,

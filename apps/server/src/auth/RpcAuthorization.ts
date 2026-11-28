@@ -203,6 +203,7 @@ export const RPC_REQUIRED_SCOPES = {
   [WS_METHODS.forgeRecipeDelete]: AuthFilesystemWriteScope,
   [WS_METHODS.forgeThreadModes]: AuthOrchestrationReadScope,
   [WS_METHODS.forgeThreadModeSet]: AuthOrchestrationOperateScope,
+  [WS_METHODS.forgeRuleAppend]: AuthFilesystemWriteScope,
   [WS_METHODS.agentSessionsImport]: AuthOrchestrationOperateScope,
   [WS_METHODS.assetsCreateUrl]: AuthOrchestrationReadScope,
   [WS_METHODS.assetsPersistChatAttachments]: AuthOrchestrationOperateScope,
