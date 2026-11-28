@@ -3720,6 +3720,21 @@
   "03c1eb603c112f47": "No enviar",
   "653405e4ed498d9f": "Enviar",
   "76cf478e5674fd12": "{count, plural, one {{count} coincidencia} other {{count} coincidencias}}",
+  "b6d1d7f9472f6ce1": [
+    "GitOS pushes this project as ",
+    {
+      "i": 1,
+      "k": "_gt_value_1",
+      "v": "v"
+    },
+    ".",
+    " ",
+    {
+      "i": 2,
+      "k": "_gt_value_2",
+      "v": "v"
+    }
+  ],
   "262955d6eb632f9b": "La API del portapapeles no está disponible al copiar el enlace de invitado.",
   "f1a4f2b04cdbb4ef": "No se pudo copiar el enlace de invitado al portapapeles.",
   "cf3490a604e44d31": "No se pudo crear un enlace de invitado.",
@@ -12187,8 +12202,10 @@
   "300a948f90c4d75c": "Atrás",
   "2a50e229df85d553": "Adelante",
   "c2f2af5391d94d75": "Forge home",
-  "8e9626aa27cb188a": "Issues",
   "9d2fc1003e82feb1": "Uso",
+  "65df9602862c2083": "Usage · {cost} today",
+  "8e9626aa27cb188a": "Issues",
+  "fccd728fe822a57e": "Automations",
   "20283eb1dd6119f9": "{count, plural, one {{count} adjunto} other {{count} adjuntos}}",
   "ffedb03b620f97a9": "Borrador sin enviar",
   "90a349d827d1dcf5": "Descartar borrador",
@@ -12910,6 +12927,7 @@
   "036182ec7e2ee4d4": "Junto a la ejecución",
   "2d6107cb78382d08": "Flujos de trabajo",
   "16f7df687349b399": "Definiciones",
+  "df1fb90eb9a77fbf": "Scheduled tasks",
   "f0a212aadfe1257b": "Cargando el editor…",
   "20f194e003885e95": [
     "Actívalos para este servidor en",

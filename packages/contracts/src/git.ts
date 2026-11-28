@@ -509,3 +509,16 @@ export const GitActionProgressEvent = Schema.Union([
   GitActionFailedEvent,
 ]);
 export type GitActionProgressEvent = typeof GitActionProgressEvent.Type;
+
+/** Forge: which GitHub account GitOS gives a folder; `null` when GitOS isn't installed or can't say. */
+export const GitOsAccount = Schema.Struct({
+  login: TrimmedNonEmptyStringSchema,
+  email: Schema.NullOr(Schema.String),
+  /** GitOS's reason: a folder rule, a repository override, or the default account. */
+  reason: Schema.NullOr(Schema.String),
+});
+export type GitOsAccount = typeof GitOsAccount.Type;
+export const GitOsAccountInput = Schema.Struct({ cwd: TrimmedNonEmptyStringSchema });
+export type GitOsAccountInput = typeof GitOsAccountInput.Type;
+export const GitOsAccountResult = Schema.NullOr(GitOsAccount);
+export type GitOsAccountResult = typeof GitOsAccountResult.Type;

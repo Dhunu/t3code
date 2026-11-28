@@ -2,7 +2,7 @@ import { workflowReferenceThreadId } from "@t3tools/client-runtime/workflows";
 import { EnvironmentId, type WorkflowRunSubject } from "@t3tools/contracts";
 import { Link, useNavigate, useSearch } from "@tanstack/react-router";
 import { T, useGT } from "gt-react";
-import { FileCode2Icon } from "lucide-react";
+import { CalendarClockIcon, FileCode2Icon } from "lucide-react";
 import { lazy, Suspense, useState, type MouseEvent } from "react";
 
 import { isElectron } from "~/env";
@@ -244,6 +244,16 @@ export function WorkflowsPage() {
             ) : null}
             {search.file === undefined ? null : (
               <div ref={setFileActions} className="flex shrink-0 items-center gap-2" />
+            )}
+            {editing ? null : (
+              <Button
+                size="sm"
+                variant="outline"
+                onClick={() => void navigate({ to: "/settings/scheduled-tasks" })}
+              >
+                <CalendarClockIcon />
+                <T>Scheduled tasks</T>
+              </Button>
             )}
             {environmentId === null || editing ? null : (
               <Button size="sm" variant="outline" onClick={() => openDefinitions(null)}>

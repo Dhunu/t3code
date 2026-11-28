@@ -174,6 +174,8 @@ import {
   VcsStatusSubscriptionInput,
   VcsRefreshStatusResult,
   VcsStatusStreamEvent,
+  GitOsAccountInput,
+  GitOsAccountResult,
 } from "./git.ts";
 import {
   ReviewBranchCommitsInput,
@@ -513,6 +515,7 @@ export const WS_METHODS = {
   workspaceApproveLayoutCommands: "workspace.approveLayoutCommands",
   filesystemGetMetadata: "filesystem.getMetadata",
   agentSessionsScan: "agentSessions.scan",
+  gitosAccount: "gitos.account",
   agentSessionsImport: "agentSessions.import",
   assetsCreateUrl: "assets.createUrl",
   assetsPersistChatAttachments: "assets.persistChatAttachments",
@@ -1759,6 +1762,12 @@ const WsWorkspaceApproveLayoutCommandsRpc = Rpc.make(WS_METHODS.workspaceApprove
   error: Schema.Union([TaskFolderError, EnvironmentAuthorizationError]),
 });
 
+const WsGitOsAccountRpc = Rpc.make(WS_METHODS.gitosAccount, {
+  payload: GitOsAccountInput,
+  success: GitOsAccountResult,
+  error: EnvironmentAuthorizationError,
+});
+
 const WsAgentSessionsScanRpc = Rpc.make(WS_METHODS.agentSessionsScan, {
   payload: AgentSessionScanInput,
   success: AgentSessionScanResult,
@@ -2670,6 +2679,7 @@ export const WsRpcGroup = RpcGroup.make(
   WsWorkspaceApproveLayoutCommandsRpc,
   WsFilesystemGetMetadataRpc,
   WsAgentSessionsScanRpc,
+  WsGitOsAccountRpc,
   WsAgentSessionsImportRpc,
   WsAssetsCreateUrlRpc,
   WsAssetsPersistChatAttachmentsRpc,

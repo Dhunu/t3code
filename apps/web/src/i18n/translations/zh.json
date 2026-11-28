@@ -3725,6 +3725,21 @@
   "03c1eb603c112f47": "不发送",
   "653405e4ed498d9f": "发送",
   "76cf478e5674fd12": "{count, plural, other {{count} 处匹配}}",
+  "b6d1d7f9472f6ce1": [
+    "GitOS pushes this project as ",
+    {
+      "i": 1,
+      "k": "_gt_value_1",
+      "v": "v"
+    },
+    ".",
+    " ",
+    {
+      "i": 2,
+      "k": "_gt_value_2",
+      "v": "v"
+    }
+  ],
   "262955d6eb632f9b": "复制访客链接时剪贴板 API 不可用。",
   "f1a4f2b04cdbb4ef": "无法将访客链接复制到剪贴板。",
   "cf3490a604e44d31": "无法创建访客链接。",
@@ -12216,8 +12231,10 @@
   "300a948f90c4d75c": "后退",
   "2a50e229df85d553": "前进",
   "c2f2af5391d94d75": "Forge home",
-  "8e9626aa27cb188a": "issue",
   "9d2fc1003e82feb1": "用量",
+  "65df9602862c2083": "Usage · {cost} today",
+  "8e9626aa27cb188a": "issue",
+  "fccd728fe822a57e": "Automations",
   "20283eb1dd6119f9": "{count, plural, other {{count} 个附件}}",
   "ffedb03b620f97a9": "未发送的草稿",
   "90a349d827d1dcf5": "丢弃草稿",
@@ -12929,6 +12946,7 @@
   "036182ec7e2ee4d4": "运行旁",
   "2d6107cb78382d08": "工作流",
   "16f7df687349b399": "定义",
+  "df1fb90eb9a77fbf": "Scheduled tasks",
   "f0a212aadfe1257b": "正在加载编辑器…",
   "20f194e003885e95": [
     "在此服务器的",

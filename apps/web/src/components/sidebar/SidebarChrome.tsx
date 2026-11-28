@@ -1,4 +1,10 @@
-import { ArrowLeftIcon, ArrowRightIcon, ChartNoAxesColumnIcon, SettingsIcon } from "lucide-react";
+import {
+  ArrowLeftIcon,
+  ArrowRightIcon,
+  ChartNoAxesColumnIcon,
+  SettingsIcon,
+  WorkflowIcon,
+} from "lucide-react";
 import type { ReactNode } from "react";
 import { T, useGT } from "gt-react";
 import { memo } from "react";
@@ -40,6 +46,9 @@ import { SidebarThreadUndoNotice } from "./SidebarThreadUndoNotice";
 import { SidebarProviderUpdatePill } from "./SidebarProviderUpdatePill";
 import { SidebarUpdateArchitectureWarning, SidebarUpdatePill } from "./SidebarUpdatePill";
 import { PullRequestGlyph } from "~/components/pullRequest/pullRequestIcons";
+import { useWorkflowEnvironmentIds } from "~/components/workflows/useWorkflowEnvironmentIds";
+import { useUsage } from "~/state/usage";
+import { formatUsd, makeWindow } from "@t3tools/shared/usageFormat";
 import { observeResize } from "~/lib/observeResize";
 import { SharedTooltipTrigger } from "../ui/shared-tooltip";
 
@@ -223,6 +232,29 @@ function SidebarUtilityItem({
   );
 }
 
+// Forge: the Usage item shows today's spend, so cost is visible without opening the page.
+function SidebarUsageItem({ onClick }: { onClick: () => void }) {
+  const gt = useGT();
+  const { merged, isPending } = useUsage(makeWindow(1));
+  const cost = isPending || merged.records === 0 ? null : formatUsd(merged.costUsd);
+  const label = cost === null ? gt("Usage") : gt("Usage · {cost} today", { cost });
+  return (
+    <SidebarMenuItem className="shrink-0">
+      <SharedTooltipTrigger
+        render={
+          <SidebarMenuButton aria-label={label} onClick={onClick} className="w-auto">
+            <ChartNoAxesColumnIcon />
+            {cost === null ? null : (
+              <span className="text-xs tabular-nums text-muted-foreground">{cost}</span>
+            )}
+          </SidebarMenuButton>
+        }
+        label={label}
+      />
+    </SidebarMenuItem>
+  );
+}
+
 const SidebarUtilityMenu = memo(function SidebarUtilityMenu() {
   const navigate = useNavigate();
   const navigateToMainApp = useNavigateToMainApp();
@@ -233,6 +265,7 @@ const SidebarUtilityMenu = memo(function SidebarUtilityMenu() {
   });
   const pullRequestsSupported = usePullRequestsSupported();
   const issuesSupported = useIssuesSupported();
+  const workflowsReachable = useWorkflowEnvironmentIds().length > 0;
   const closeMobileSidebar = () => {
     if (isMobile) {
       setOpenMobile(false);
@@ -248,6 +281,10 @@ const SidebarUtilityMenu = memo(function SidebarUtilityMenu() {
   const handleIssuesClick = () => {
     closeMobileSidebar();
     void navigate({ to: "/issues", search: readIssueListPreferences() });
+  };
+  const handleAutomationsClick = () => {
+    closeMobileSidebar();
+    void navigate({ to: "/workflows" });
   };
   const handleSettingsClick = () => {
     closeMobileSidebar();
@@ -298,11 +335,14 @@ const SidebarUtilityMenu = memo(function SidebarUtilityMenu() {
               onClick={handleIssuesClick}
             />
           ) : null}
-          <SidebarUtilityItem
-            icon={<ChartNoAxesColumnIcon />}
-            label={gt("Usage")}
-            onClick={handleUsageClick}
-          />
+          {workflowsReachable ? (
+            <SidebarUtilityItem
+              icon={<WorkflowIcon />}
+              label={gt("Automations", { $context: "sidebar link to workflow runs" })}
+              onClick={handleAutomationsClick}
+            />
+          ) : null}
+          <SidebarUsageItem onClick={handleUsageClick} />
         </>
       )}
       <SidebarThreadUndoNotice />

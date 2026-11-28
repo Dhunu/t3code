@@ -3720,6 +3720,21 @@
   "03c1eb603c112f47": "Skicka inte",
   "653405e4ed498d9f": "Skicka",
   "76cf478e5674fd12": "{count, plural, one {{count} träff} other {{count} träffar}}",
+  "b6d1d7f9472f6ce1": [
+    "GitOS pushes this project as ",
+    {
+      "i": 1,
+      "k": "_gt_value_1",
+      "v": "v"
+    },
+    ".",
+    " ",
+    {
+      "i": 2,
+      "k": "_gt_value_2",
+      "v": "v"
+    }
+  ],
   "262955d6eb632f9b": "Urklipps-API:t är inte tillgängligt vid kopiering av gästlänken.",
   "f1a4f2b04cdbb4ef": "Kunde inte kopiera gästlänken till urklipp.",
   "cf3490a604e44d31": "Kunde inte skapa en gästlänk.",
@@ -12200,8 +12215,10 @@
   "300a948f90c4d75c": "Gå tillbaka",
   "2a50e229df85d553": "Gå framåt",
   "c2f2af5391d94d75": "Forge home",
-  "8e9626aa27cb188a": "Ärenden",
   "9d2fc1003e82feb1": "Användning",
+  "65df9602862c2083": "Usage · {cost} today",
+  "8e9626aa27cb188a": "Ärenden",
+  "fccd728fe822a57e": "Automations",
   "20283eb1dd6119f9": "{count, plural, one {{count} bilaga} other {{count} bilagor}}",
   "ffedb03b620f97a9": "Ej skickat utkast",
   "90a349d827d1dcf5": "Kasta utkast",
@@ -12923,6 +12940,7 @@
   "036182ec7e2ee4d4": "Bredvid körningen",
   "2d6107cb78382d08": "Arbetsflöden",
   "16f7df687349b399": "Definitioner",
+  "df1fb90eb9a77fbf": "Scheduled tasks",
   "f0a212aadfe1257b": "Läser in redigeraren…",
   "20f194e003885e95": [
     "Slå på dem för den här servern i",
