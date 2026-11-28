@@ -319,6 +319,7 @@ import { composerCommandKeyHandler } from "./composerCommandKey";
 import { promptSuggestionToAccept, usePromptSuggestion } from "./usePromptSuggestion";
 import { useFreshSessionArmed } from "./freshSessionArms";
 import { ComposerContextMeter } from "./ComposerContextMeter";
+import { ComposerModePicker } from "./ComposerModePicker";
 import type { ContextWindowSnapshot } from "@t3tools/client-runtime/state/context-window";
 
 function consumePasteAsTextShortcut(deadline: { current: number }): boolean {
@@ -3681,6 +3682,7 @@ export const ChatComposer = memo(function ChatComposer(props: ChatComposerProps)
     <>
       <ComposerAttachButton onOpenPicker={() => composerAttachInputRef.current?.click()} />
       <ComposerScreenshotButton addComposerAttachments={addComposerAttachments} />
+      <ComposerModePicker environmentId={environmentId} threadId={activeThreadId ?? null} />
     </>
   ) : null;
   return (

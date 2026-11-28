@@ -215,6 +215,8 @@ const RPC_AGGREGATES = {
   [WS_METHODS.forgeRecipesList]: "workspace",
   [WS_METHODS.forgeRecipeSave]: "workspace",
   [WS_METHODS.forgeRecipeDelete]: "workspace",
+  [WS_METHODS.forgeThreadModes]: "workspace",
+  [WS_METHODS.forgeThreadModeSet]: "workspace",
   [WS_METHODS.agentSessionsImport]: "workspace",
   [WS_METHODS.assetsCreateUrl]: "workspace",
   [WS_METHODS.assetsPersistChatAttachments]: "orchestration",

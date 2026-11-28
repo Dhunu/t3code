@@ -181,6 +181,8 @@ import {
   ForgeRecipesListResult,
   ForgeRecipeSaveInput,
   ForgeRecipeDeleteInput,
+  ForgeThreadModesResult,
+  ForgeThreadModeSetInput,
 } from "./git.ts";
 import {
   ReviewBranchCommitsInput,
@@ -525,6 +527,8 @@ export const WS_METHODS = {
   forgeRecipesList: "forge.recipesList",
   forgeRecipeSave: "forge.recipeSave",
   forgeRecipeDelete: "forge.recipeDelete",
+  forgeThreadModes: "forge.threadModes",
+  forgeThreadModeSet: "forge.threadModeSet",
   agentSessionsImport: "agentSessions.import",
   assetsCreateUrl: "assets.createUrl",
   assetsPersistChatAttachments: "assets.persistChatAttachments",
@@ -1801,6 +1805,18 @@ const WsForgeRecipeDeleteRpc = Rpc.make(WS_METHODS.forgeRecipeDelete, {
   error: EnvironmentAuthorizationError,
 });
 
+const WsForgeThreadModesRpc = Rpc.make(WS_METHODS.forgeThreadModes, {
+  payload: Schema.Struct({}),
+  success: ForgeThreadModesResult,
+  error: EnvironmentAuthorizationError,
+});
+
+const WsForgeThreadModeSetRpc = Rpc.make(WS_METHODS.forgeThreadModeSet, {
+  payload: ForgeThreadModeSetInput,
+  success: Schema.Void,
+  error: EnvironmentAuthorizationError,
+});
+
 const WsAgentSessionsScanRpc = Rpc.make(WS_METHODS.agentSessionsScan, {
   payload: AgentSessionScanInput,
   success: AgentSessionScanResult,
@@ -2717,6 +2733,8 @@ export const WsRpcGroup = RpcGroup.make(
   WsForgeRecipesListRpc,
   WsForgeRecipeSaveRpc,
   WsForgeRecipeDeleteRpc,
+  WsForgeThreadModesRpc,
+  WsForgeThreadModeSetRpc,
   WsAgentSessionsImportRpc,
   WsAssetsCreateUrlRpc,
   WsAssetsPersistChatAttachmentsRpc,

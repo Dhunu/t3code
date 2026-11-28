@@ -554,3 +554,12 @@ export const ForgeRecipeSaveInput = Schema.Struct({
 });
 export type ForgeRecipeSaveInput = typeof ForgeRecipeSaveInput.Type;
 export const ForgeRecipeDeleteInput = Schema.Struct({ name: ForgeRecipeName });
+
+/** Forge: a thread's working mode; its instructions ride along with each prompt. */
+export const ForgeThreadMode = Schema.Literals(["normal", "lazy", "teach"]);
+export type ForgeThreadMode = typeof ForgeThreadMode.Type;
+export const ForgeThreadModesResult = Schema.Record(Schema.String, ForgeThreadMode);
+export const ForgeThreadModeSetInput = Schema.Struct({
+  threadId: TrimmedNonEmptyStringSchema,
+  mode: ForgeThreadMode,
+});
