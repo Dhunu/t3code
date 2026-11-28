@@ -1,4 +1,5 @@
 import { shouldPreserveAssistantLineBreaks } from "@t3tools/shared/assistantInsights";
+import { ForgeFeatureGate } from "../../state/forgeFeatures";
 import { MessageId, type TurnItemId } from "@t3tools/contracts";
 import { canForkProjectedAssistantItem } from "@t3tools/client-runtime/state/thread-workflows";
 import { agentWorkingDirectories } from "@t3tools/client-runtime/workspace-basename-lookup";
@@ -88,7 +89,9 @@ export function AssistantTimelineRow({ row }: { row: Extract<TimelineRow, { kind
           />
         ) : null}
         {row.showAssistantMeta && row.projectedItem && !row.message.streaming ? (
-          <AssistantRunStats projectedItem={row.projectedItem} />
+          <ForgeFeatureGate feature="forgeRunStats">
+            <AssistantRunStats projectedItem={row.projectedItem} />
+          </ForgeFeatureGate>
         ) : null}
       </div>
     </>
@@ -196,7 +199,9 @@ export function AssistantMetaTimelineRow({
         alwaysVisible
       />
       {row.projectedItem && !row.message.streaming ? (
-        <AssistantRunStats projectedItem={row.projectedItem} />
+        <ForgeFeatureGate feature="forgeRunStats">
+          <AssistantRunStats projectedItem={row.projectedItem} />
+        </ForgeFeatureGate>
       ) : null}
     </div>
   );

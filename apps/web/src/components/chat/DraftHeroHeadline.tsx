@@ -1,4 +1,5 @@
 import type { DraftId } from "~/composerDraftStore";
+import { ForgeFeatureGate } from "../../state/forgeFeatures";
 import { useComposerDraftStore } from "~/composerDraftStore";
 import { resolveEnvironmentMachineKind, type ScopedProjectRef } from "@t3tools/contracts";
 import { scopedProjectKey, scopeProjectRef } from "@t3tools/client-runtime/environment";
@@ -368,7 +369,9 @@ export function DraftHeroHeadline({
         </h1>
       )}
       {hasResolvedProject && !isScratchDraft ? (
-        <DraftHeroLeftOff projectRef={activeProjectRef} />
+        <ForgeFeatureGate feature="forgeLeftOff">
+          <DraftHeroLeftOff projectRef={activeProjectRef} />
+        </ForgeFeatureGate>
       ) : null}
       {scratchWorkspaceRoot === null ? null : (
         <p className="mt-2 flex h-6 w-full items-center justify-center text-sm">

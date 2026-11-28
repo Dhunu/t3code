@@ -70,6 +70,7 @@ import { MediaActions, type MediaActionSource } from "~/components/media/MediaAc
 import { useRemoteOpenState } from "~/remoteOpen";
 import { useClientSettings } from "~/hooks/useSettings";
 import { relativeToWorkspace, useAgentTouchedFiles } from "../../state/agentTouchedFiles";
+import { useForgeFeature } from "../../state/forgeFeatures";
 import { useTheme } from "~/hooks/useTheme";
 import { useStableCallback } from "~/hooks/useStableCallback";
 import { getLocalStorageItem, setLocalStorageItem, useLocalStorage } from "~/hooks/useLocalStorage";
@@ -1290,7 +1291,9 @@ export default function FilePreviewPanel({
   const defaultWordWrap = useClientSettings((settings) => settings.wordWrap);
   const [wordWrapOverride, setWordWrapOverride] = useState<boolean | null>(null);
   // Forge: mark the files the agent read or edited in the thread's latest run.
-  const agentTouchedAbsolute = useAgentTouchedFiles(threadRef);
+  const agentTouchedAbsolute = useAgentTouchedFiles(
+    useForgeFeature("forgeLiveFileTree") ? threadRef : null,
+  );
   const agentTouched = relativeToWorkspace(agentTouchedAbsolute, cwd);
   const wordWrap = wordWrapOverride ?? defaultWordWrap;
   const canOperatePreview = useEnvironmentScope(environmentId, AuthPreviewOperateScope);

@@ -1,4 +1,5 @@
 import { copySnapshot } from "./copySnapshot";
+import { ForgeFeatureGate } from "../../state/forgeFeatures";
 import { ComposerScreenshotButton } from "./ComposerScreenshotButton";
 import { VoiceInputSetup } from "./VoiceInputSetup";
 import { useComposerTypingGuard } from "./useComposerTypingGuard";
@@ -3682,7 +3683,9 @@ export const ChatComposer = memo(function ChatComposer(props: ChatComposerProps)
     <>
       <ComposerAttachButton onOpenPicker={() => composerAttachInputRef.current?.click()} />
       <ComposerScreenshotButton addComposerAttachments={addComposerAttachments} />
-      <ComposerModePicker environmentId={environmentId} threadId={activeThreadId ?? null} />
+      <ForgeFeatureGate feature="forgeThreadModes">
+        <ComposerModePicker environmentId={environmentId} threadId={activeThreadId ?? null} />
+      </ForgeFeatureGate>
     </>
   ) : null;
   return (
@@ -4181,7 +4184,9 @@ export const ChatComposer = memo(function ChatComposer(props: ChatComposerProps)
                     keepFullHistory={props.keepFullHistory}
                     onToggleKeepFullHistory={props.onToggleKeepFullHistory}
                   >
-                    <ComposerContextMeter usage={props.contextWindow ?? null} />
+                    <ForgeFeatureGate feature="forgeContextMeter">
+                      <ComposerContextMeter usage={props.contextWindow ?? null} />
+                    </ForgeFeatureGate>
                     {speechInput.available ? (
                       <>
                         <ComposerSpeechRecordingPill

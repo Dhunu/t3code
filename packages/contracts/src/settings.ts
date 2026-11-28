@@ -1224,6 +1224,25 @@ export const WorktreeCleanup = Schema.NullOr(
 );
 export type WorktreeCleanup = typeof WorktreeCleanup.Type;
 
+// Forge: UI features that can be switched off everywhere, or per project.
+export const FORGE_FEATURE_KEYS = [
+  "forgeContextMeter",
+  "forgeThreadModes",
+  "forgeRecipes",
+  "forgePromptRescue",
+  "forgeRunStats",
+  "forgeMakeRule",
+  "forgePlanStrip",
+  "forgeLeftOff",
+  "forgeLiveFileTree",
+] as const;
+export type ForgeFeatureKey = (typeof FORGE_FEATURE_KEYS)[number];
+const forgeFeatureFields = <Field>(field: Field) =>
+  Object.fromEntries(FORGE_FEATURE_KEYS.map((key) => [key, field])) as Record<
+    ForgeFeatureKey,
+    Field
+  >;
+
 export const PROJECT_SCOPED_SERVER_SETTING_KEYS = [
   "worktreeCleanup",
   "defaultModelSelection",
@@ -1252,6 +1271,7 @@ export const PROJECT_SCOPED_SERVER_SETTING_KEYS = [
   "continueThreadsAfterServerUpdate",
   "responseStreamingMode",
   "speechProjectCustomWords",
+  ...FORGE_FEATURE_KEYS,
 ] as const;
 export type ProjectScopedServerSettingKey = (typeof PROJECT_SCOPED_SERVER_SETTING_KEYS)[number];
 
@@ -1290,6 +1310,7 @@ export const ProjectSettingsOverrides = Schema.Struct({
   continueThreadsAfterServerUpdate: Schema.optionalKey(Schema.Boolean),
   responseStreamingMode: Schema.optionalKey(ResponseStreamingMode),
   speechProjectCustomWords: Schema.optionalKey(SpeechCustomWords),
+  ...forgeFeatureFields(Schema.optionalKey(Schema.Boolean)),
   providerInstances: Schema.optionalKey(
     Schema.Record(ProviderInstanceId, ProjectProviderInstanceOverride),
   ),
@@ -1625,6 +1646,7 @@ export const ServerSettings = Schema.Struct({
   branchNamePrefix: TrimmedString.pipe(Schema.withDecodingDefault(Effect.succeed("t3"))),
   branchNameInstructions: TrimmedString.pipe(Schema.withDecodingDefault(Effect.succeed(""))),
   removeAgentCreditsOnMerge: Schema.Boolean.pipe(Schema.withDecodingDefault(Effect.succeed(false))),
+  ...forgeFeatureFields(Schema.Boolean.pipe(Schema.withDecodingDefault(Effect.succeed(true)))),
   sourceControlWritingStyle: SourceControlWritingStyleSetting.pipe(
     Schema.withDecodingDefault(Effect.succeed({})),
   ),
@@ -2026,6 +2048,7 @@ export const ServerSettingsPatch = Schema.Struct({
   branchNamingMode: Schema.optionalKey(BranchNamingMode),
   branchNamePrefix: Schema.optionalKey(TrimmedString),
   branchNameInstructions: Schema.optionalKey(TrimmedString),
+  ...forgeFeatureFields(Schema.optionalKey(Schema.Boolean)),
   removeAgentCreditsOnMerge: Schema.optionalKey(Schema.Boolean),
   sourceControlWritingStyle: Schema.optionalKey(
     Schema.Struct({

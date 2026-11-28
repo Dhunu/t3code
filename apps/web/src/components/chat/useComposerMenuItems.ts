@@ -1,4 +1,5 @@
 import { useGT, useMessages } from "gt-react";
+import { useForgeFeature } from "../../state/forgeFeatures";
 import {
   legacyThreadPullRequestKey,
   threadPullRequestKeyOf,
@@ -136,8 +137,9 @@ export function useComposerMenuItems({
   );
   // The user's machines feed `@` machine matches; the catalog summary is cheap and stable.
   const environmentIdentities = useEnvironmentIdentities();
+  const recipesOn = useForgeFeature("forgeRecipes");
   const { recipes } = useForgeRecipes(
-    composerTrigger?.kind === "slash-command" ? environmentId : null,
+    recipesOn && composerTrigger?.kind === "slash-command" ? environmentId : null,
   );
   const environmentMachines = useEnvironmentMachines();
   const offersMachines = useAtomValue(offersLinkedEnvironmentsAtom(environmentId));

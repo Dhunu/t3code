@@ -1,4 +1,5 @@
 import { copySnapshot as copySnapshotToClipboard } from "./copySnapshot";
+import { ForgeFeatureGate } from "../../state/forgeFeatures";
 import { InlineAudioPreview } from "../files/InlineAudioPreview";
 import { filePreviewKind } from "@t3tools/shared/filePreview";
 import type { MarkdownExtensions } from "~/markdown/wordsHast";
@@ -876,11 +877,13 @@ function UserTimelineRow({ row }: { row: Extract<TimelineRow, { kind: "message" 
           <RevertUserMessageButton turnCount={revertTurnCount} messageId={row.message.id} />
         )}
         {plainText ? (
-          <MakeRuleButton
-            environmentId={ctx.activeThreadEnvironmentId}
-            text={plainText}
-            cwd={ctx.markdownCwd}
-          />
+          <ForgeFeatureGate feature="forgeMakeRule">
+            <MakeRuleButton
+              environmentId={ctx.activeThreadEnvironmentId}
+              text={plainText}
+              cwd={ctx.markdownCwd}
+            />
+          </ForgeFeatureGate>
         ) : null}
         {copyText && (
           <MessageCopyButton

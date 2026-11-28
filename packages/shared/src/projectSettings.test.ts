@@ -37,6 +37,17 @@ describe("resolveSendEnvMode", () => {
 });
 
 describe("resolveProjectSettings", () => {
+  it("lets a project switch off a Forge feature that stays on elsewhere", () => {
+    const settings = {
+      ...DEFAULT_SERVER_SETTINGS,
+      projectSettingsOverrides: { [projectId]: { forgeRunStats: false } },
+    };
+    expect(DEFAULT_SERVER_SETTINGS.forgeRunStats).toBe(true);
+    expect(resolveProjectSettings(settings, projectId).settings.forgeRunStats).toBe(false);
+    expect(resolveProjectSettings(settings, projectId).sources.forgeRunStats).toBe("project");
+    expect(resolveProjectSettings(settings, otherProjectId).settings.forgeRunStats).toBe(true);
+  });
+
   it("ignores an override left undefined by a forward-compatible decode", () => {
     const resolved = resolveProjectSettings(
       {

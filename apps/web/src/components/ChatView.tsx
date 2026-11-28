@@ -419,6 +419,7 @@ import {
 } from "./chat/useSystemComposerBanners";
 import { useDraftHeroLayoutTransition } from "./chat/useDraftHeroLayoutTransition";
 import { useLocalDispatchState } from "./chat/useLocalDispatchState";
+import { ForgeFeaturesContext, pickForgeFeatures } from "../state/forgeFeatures";
 import { PlanAgentsStrip } from "./chat/PlanAgentsStrip";
 import {
   draftFanoutSelectionsAtom,
@@ -1239,6 +1240,7 @@ export default function ChatView(props: ChatViewProps) {
     activeProject ?? undefined,
   );
   const activeProjectScripts = activeProject ? resolveProjectScripts(settings, activeProject) : [];
+  const forgeFeatures = pickForgeFeatures(activeProjectSettings.settings);
   const { projectCloneBannerItem, projectCloneSendBlockReason } =
     useProjectCloneBanner(activeProjectRef);
   const activeProjectDefaultModelSelection =
@@ -2013,7 +2015,7 @@ export default function ChatView(props: ChatViewProps) {
       );
       return;
     }
-    if (result._tag !== "Failure") {
+    if (result._tag !== "Failure" && forgeFeatures.forgePromptRescue) {
       rescueInterruptedPrompt(
         composerDraftTarget,
         timelineEntries.flatMap((entry) => (entry.kind === "message" ? [entry.message] : [])),
@@ -3398,7 +3400,7 @@ export default function ChatView(props: ChatViewProps) {
         )}
         <PlanAgentsStrip
           threadRef={
-            activeThread && isServerThread
+            forgeFeatures.forgePlanStrip && activeThread && isServerThread
               ? scopeThreadRef(activeThread.environmentId, activeThread.id)
               : null
           }
@@ -4351,7 +4353,7 @@ export default function ChatView(props: ChatViewProps) {
       checkpoints={serverProjection?.checkpoints}
       checkpointScopes={serverProjection?.checkpointScopes}
     >
-      {content}
+      <ForgeFeaturesContext value={forgeFeatures}>{content}</ForgeFeaturesContext>
     </FileMetadataThreadProvider>
   );
 }
